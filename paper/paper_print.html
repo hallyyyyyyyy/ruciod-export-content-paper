@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外需暴露的沿链传导与增长再平衡——基于中国1981—2023年投入产出表的出口内容分析</title>
+<style>
+  :root{--ink:#1f2937;--muted:#6b7280;--line:#d1d5db;--accent:#1f3a5f;--soft:#f3f4f6;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef1f5;color:var(--ink);font-family:"SimSun","Songti SC","Noto Serif CJK SC",serif;line-height:1.85;}
+  .toolbar{position:sticky;top:0;z-index:10;background:rgba(31,58,95,.96);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;font-family:"Microsoft YaHei",sans-serif;font-size:13px;}
+  .toolbar button{background:#fff;color:var(--accent);border:0;border-radius:4px;padding:6px 14px;font-weight:600;cursor:pointer;}
+  .paper{max-width:980px;margin:24px auto 60px;background:#fff;padding:56px 64px 70px;box-shadow:0 6px 28px rgba(15,23,42,.12);}
+  h1{font-size:24px;text-align:center;line-height:1.5;margin:0 0 8px;font-family:"SimHei","Microsoft YaHei",sans-serif;letter-spacing:.5px;}
+  .subtitle{text-align:center;font-size:18px;font-weight:600;margin-bottom:8px;font-family:"SimHei","Microsoft YaHei",sans-serif;}
+  .author{text-align:center;font-size:14px;color:#374151;margin-bottom:22px;}
+  .abstract{background:var(--soft);border-left:4px solid var(--accent);padding:14px 18px;font-size:14px;margin:0 0 10px;}
+  .abstract b{font-family:"SimHei","Microsoft YaHei",sans-serif;}
+  .meta{font-size:13.5px;margin:2px 0 22px;}
+  h2{font-size:18px;font-family:"SimHei","Microsoft YaHei",sans-serif;margin:30px 0 10px;border-bottom:1px solid var(--line);padding-bottom:5px;}
+  h3{font-size:15.5px;font-family:"SimHei","Microsoft YaHei",sans-serif;margin:20px 0 6px;}
+  p{font-size:14.5px;text-indent:2em;margin:7px 0;text-align:justify;}
+  p.noindent{text-indent:0;}
+  .hypo{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 18px;margin:10px 0 14px;}
+  .hypo p{text-indent:0;margin:5px 0;font-size:14px;}
+  table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:12.8px;font-family:"SimSun",serif;}
+  caption{caption-side:top;font-size:13.5px;font-weight:700;margin:14px 0 5px;font-family:"SimHei","Microsoft YaHei",sans-serif;text-align:left;}
+  th,td{padding:5px 6px;text-align:center;border-bottom:1px solid #e5e7eb;}
+  thead th{border-top:2px solid #111827;border-bottom:1.2px solid #111827;font-weight:700;background:#fafafa;}
+  tbody tr:last-child td{border-bottom:2px solid #111827;}
+  td.left,th.left{text-align:left;}
+  .note{font-size:12.2px;color:#374151;margin:4px 0 18px;line-height:1.65;text-indent:0;}
+  .figure{margin:16px 0 20px;text-align:center;}
+  .figure img{max-width:100%;height:auto;border:1px solid #e5e7eb;}
+  .figcap{font-size:13px;font-weight:700;margin-top:5px;font-family:"SimHei","Microsoft YaHei",sans-serif;}
+  .refs p{text-indent:-1.8em;padding-left:1.8em;font-size:12.8px;line-height:1.7;text-align:left;margin:4px 0;}
+  .formula{text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:14.5px;margin:9px 0;background:#fafafa;padding:6px 10px;border-radius:4px;}
+  .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11.5px;background:#e0e7ff;color:#1e3a8a;margin-left:6px;font-family:"Microsoft YaHei",sans-serif;}
+  .footer{font-size:12px;color:var(--muted);text-align:center;margin-top:30px;border-top:1px dashed var(--line);padding-top:12px;}
+  @media print{
+    body{background:#fff;}
+    .toolbar{display:none;}
+    .paper{box-shadow:none;margin:0 auto;padding:0;max-width:none;}
+    @page{size:A4;margin:20mm 18mm;}
+    h2,h3{break-after:avoid;}
+    table,.figure{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span>论文打印预览 · 经济研究体例 · 可直接另存为 PDF</span>
+  <button onclick="window.print()">打印 / 导出 PDF</button>
+</div>
+<div class="paper">
+  <h1>外需暴露的沿链传导与增长再平衡</h1>
+  <div class="subtitle">——基于中国1981—2023年投入产出表的出口内容分析</div>
+  <div class="author">（曾佳奕）&emsp;（中南财经政法大学金融学院&emsp;数金 2401）</div>
+
+  <div class="abstract">
+    <b>摘要：</b>基于RUCioD投入产出表（1981—2023），用逐年Leontief逆测算各部门出口内容暴露，追踪外需冲击沿生产网络的传导及2008年后变化。2000—2023年面板2SLS给出1.314（标准误0.455，第一阶段F=196.6）：暴露与出口增长各升一个标准差，部门实际增加值增长提高约1.9个百分点；改用直接出口依赖、调整基期或剔除危机年份后结论不变。以2008年划分的连续处理DID显示，高出口暴露部门增长溢价转负（-0.264），高消费暴露部门相对受益但证据偏弱（0.124）。四变量贝叶斯SVAR中，出口冲击解释GDP增长波动29.3%，消费冲击为60.3%。
+  </div>
+  <div class="meta"><b>关键词：</b>外需暴露（出口内容暴露）；生产网络；Bartik工具变量；需求再平衡；贝叶斯SVAR<br><b>JEL分类：</b>F14；F43；C67；C51</div>
+
+  <h2>一、引言</h2>
+  <p>1981年，消费、资本形成与出口占最终使用（TFU）的比重分别为61.9%、30.7%与7.4%；2007年出口升至28.5%，消费压到39.9%；2008年之后方向倒转，2023年消费回到48.4%，出口落到16.3%（数据来源：RUCioD中国时间序列投入产出表1981—2023年V2.0，中国人民大学应用经济学院，2026；编制方法见张红霞等，2021）。四十余年里需求结构画了一道「先向外、再回摆」的弧线。总量口径的转型叙事已经不少，把观察单位换成部门，问题就具体了：外需扩张时谁先受益，收缩时谁先承压，冲击又沿哪几条供应链传下去？</p>
+  <p>直接出口比率盖不住外需的覆盖面。不直接出口的上游供应商，会因下游出口订单波动而跟着起伏；反过来，出口部门若大量使用进口中间品，国内增加值拿到的好处要打折。Hummels等（2001）、Johnson和Noguera（2012）与Koopman等（2014）从投入产出表拆出了出口的国内增加值与间接含量，Antràs和Chor（2013）进一步刻画了部门在全球价值链中的位置；Leontief（1953）与Miller和Blair（2009）给出的投入产出需求—产出映射，则是这类测算的基础。沿这条线索，本文先给出<b>外需暴露</b>的定义：它指一个部门因外部需求（本文即出口）而被动用的生产容量，既包括本部门直接出口，也包括作为上游供应商向出口部门供货所形成的间接暴露，用来度量该部门对出口波动的承接程度。为使它与消费、投资需求可对照，本文以逐年Leontief逆把部门产出归属到三类最终需求，将其中出口所占的归属份额（记为<b>出口内容暴露</b>，sE）作为外需暴露的可操作度量，同时测算消费与投资内容暴露，看最终需求结构变动如何落到不同部门头上。文中「外需」一律指出口，不含进口竞争含义；「外需冲击」指实际出口增长率gE<sub>t</sub>或SVAR中的出口结构冲击。这一「部门份额×全国冲击」的暴露度构造与Bartik（1991）、Blanchard和Katz（1992）以及Autor等（2013）同源，只是观测单位由地区或劳动力市场换成生产部门。</p>
+  <p>中国人民大学应用经济学院编制的RUCioD表（1981—2023，V2.0；中国人民大学应用经济学院，2026；编制方法见张红霞等，2021）覆盖37个产品部门、43个年度。用逐年更新的Leontief逆去算，三个事实很直接。出口内容暴露（外需暴露）在1981—2007年一路上行：部门均值由0.081升至0.304，按总产出内容加权由0.078升至0.320；2008年后转降，2023年分别为0.208与0.189。网络口径明显高于直接口径：2007年平均直接出口依赖只有0.121，两者相差0.183，超过一半的暴露来自间接传导。高暴露部门也不再限于纺织、服装，通信电子、仪器仪表、电气机械、化学与金属制品都在名单里——上游装备与材料部门靠给出口部门供货被嵌进了外需链条。</p>
+  <p>证据分三层。第一层是2000—2023年部门—年面板：把实际增加值增长率对滞后一期出口内容暴露与全国实际出口增长的交互项回归，用1995—1998年基期暴露与全国出口增长的交互项作Bartik工具变量。基准2SLS系数1.314（聚类标准误0.455，t=2.89），第一阶段F=196.6。暴露与出口增长各提高一个标准差（0.128与11.3个百分点），部门实际增加值增长约多1.9个百分点，相当于样本均值10.0%的19%。换成直接出口依赖、AR(1)残差冲击，或改基期为1981年、2000—2004年，剔除2008—2009年、2020—2022年，系数方向都未翻。</p>
+  <p>第二层以2008年为外需冲击与需求再平衡的分界，构造连续处理DID：部门2000—2007年平均出口与消费内容暴露分别乘以2008年及以后年份虚拟变量。高出口暴露部门2008年后的增长溢价转为负值（-0.264，标准误0.110，t=-2.39），高消费暴露部门系数为正（0.124，标准误0.063，t=1.98）。加部门线性趋势、暴露与趋势交互、剔除疫情年份后，出口负效应留在-0.20至-0.31；消费正效应一控制部门趋势就弱了。37部门长差分在控制2000—2007年平均增长后给出-0.099（标准误0.046，t=-2.15）。这里得交代一个瑕疵：事件研究里2005年系数偏高，虽然前期线性趋势不显著，前期系数联合检验仍拒绝零假设，剔除2005年后DID系数降到-0.179（标准误0.129）。因此2008年后的再平衡结果只当作方向一致、对设定稳健的提示性证据，不当精确因果量级。</p>
+  <p>第三层是四变量贝叶斯SVAR，按「出口—消费—投资—GDP」的小国开放经济顺序递归识别。2000次后验抽样、8期预测误差方差分解中，出口冲击解释GDP增长波动的29.3%（68%可信区间[18.3,41.3]），消费冲击60.3%（[48.9,70.7]），投资7.0%，GDP自身2.8%。结构冲击对得上两次危机：2009年出口冲击约-23.4个百分点，投资约+10.9、消费约+2.6；2020年则是消费约-6.0、投资约+8.5。2009年与2020年两次冲击的不同来源由此互补。外需重要，但总量波动的大头在内需，尤其是消费。</p>
+  <p>边际贡献落在三处。测度上，逐年Leontief逆把最终需求「归属」到部门，得到1981—2023年可比的消费、投资、出口内容暴露，补上直接出口比率看不见的间接传导。识别上，把Bartik工具变量、连续处理DID、事件研究与长差分放进同一个需求结构变化框架，既估外需冲击的部门传导弹性，也检验2008年前后的阶段性变化。结构上，贝叶斯SVAR把部门暴露异质性和总量需求冲击连起来，同时把识别的不确定性摆在明面。</p>
+
+  <h2>二、文献综述与理论假说</h2>
+  <h3>（一）生产网络与冲击传导</h3>
+  <p>Leontief逆矩阵L=(I-A)⁻¹把最终需求映射为总产出：列和（后向关联）量需求拉动，行和（前向关联）量供给推动，Rasmussen（1956）与Hirschman（1958）由此给出部门间关联的测度。多玛权重（Domar weight，GO<sub>it</sub>/GDP<sub>t</sub>）的概念源自Domar（1961）；Hulten（1978）表明，特定条件下它是部门全要素生产率冲击对总量效率的一阶充分统计量；Baqaee和Farhi（2019）进一步指出，存在中间品与多种冲击时，这一充分统计量不再成立，部门间替代弹性会改变微观冲击的加总方式。Gabaix（2011）从「粒度」视角说明少数大企业的异质性冲击能带动总量，Acemoglu等（2012）则指出网络结构本身决定部门冲击会不会被大数定律抹平；Carvalho和Tahbaz-Salehi（2019）与Carvalho等（2021）分别给出综述与日本大地震的微观证据。国内文献里，黄益平等（2024）用行业数据发现少数主导行业经由投入产出联系驱动了大部分经济波动，张红霞等（2021）编制了1981—2018年中国时间序列投入产出表。既有研究多问「哪个部门更中心」，本文改问「部门的产出最终由谁吸收」：消费、投资还是出口，以及这种归属随需求结构怎么变。</p>
+  <h3>（二）外需冲击、出口暴露与增长</h3>
+  <p>外需冲击的识别大致两条线。一条靠贸易政策与外部需求的准自然实验：Autor等（2013）用中国进口竞争看美国地方劳动力市场的调整，Pierce和Schott（2016）追踪2001年后美国制造业就业下滑，Brandt等（2017）考察入世对中国制造业企业绩效的作用，Handley和Limão（2017）与Fajgelbaum等（2020）分别测政策不确定性与加征关税。另一条做全球价值链与增加值核算：Hummels等（2001）提出垂直专业化指标，Johnson和Noguera（2012）、Koopman等（2014）建立增加值贸易分解，Antràs和Chor（2013）刻画上游度。2008年后的「大贸易崩溃」显示外需冲击会被网络放大（Bems等，2013；Eaton等，2016）。企业或海关数据通常以直接出口依赖衡量暴露，不直接出口的上游部门落在视野之外；跨国投入产出表又常受行业分类与年份跨度牵制。本文用37部门、43年的连续表构造出口内容暴露，把直接与间接出口依赖放进同一张部门—年面板，出口扩张的拉动与收缩的拖累便可以一起估。由于份额在样本前固定而冲击对所有部门共同，这种移动份额设计的标准误推断还须考虑份额估计误差与跨部门相关（Adão等，2019），后文按部门聚类并辅以基期、冲击定义与样本期间的扰动检验。</p>
+  <h3>（三）最终需求结构与需求再平衡</h3>
+  <p>需求结构变化是理解增长模式转型的一条主线。1981—2007年消费占比降、出口占比升，投资占比相对稳定；2008年后消费回升、出口回落，投资占比在「四万亿」刺激（国务院，2008）后先升后降；扩大内需与「构建新发展格局」的政策脉络另见习近平（2020）与全国人大（2021）。关于总量波动的来源，实际商业周期传统强调技术与供给冲击（Long和Plosser，1983），需求侧文献则关注消费、投资与净出口的构成变化；本文不否认供给冲击，只问需求结构变化能否在部门层面留下可辨认的痕迹。总量文献多算消费、投资、出口对增长的贡献，产业结构文献多谈升级路径，较少从「部门产出最终被哪类需求吸收」切入。同样的总量变化，落在不同部门身上并不一样：出口导向部门及其上游供应商跟着外需走，消费相关服务业与轻工业对消费回升更敏感，建筑与装备部门则更依赖投资。消费、投资与出口内容暴露正是这一差异化暴露的刻度，也是后文2008年连续处理DID的分组依据。</p>
+  <h3>（四）研究假说</h3>
+  <div class="hypo">
+    <p><b>H1（外需传导）：</b>其他条件不变，出口内容暴露越高的部门，其实际增加值增长率对全国实际出口增长的弹性越大；即sE<sub>i,t−1</sub>×gE<sub>t</sub>的系数显著为正。</p>
+    <p><b>H2（网络口径的相对优势）：</b>由于出口内容暴露包含直接与间接出口含量，网络口径比直接出口依赖（EX/GO）对增长的拟合与估计更强；仅保留间接暴露部分时系数方向仍为正，但受测量误差影响精度下降。</p>
+    <p><b>H3（2008年后的再平衡）：</b>2008年以后，高出口暴露部门的增长相对放缓，高消费暴露部门相对受益；即Epre<sub>i</sub>×Post2008<sub>t</sub>系数为负、Cpre<sub>i</sub>×Post2008<sub>t</sub>系数为正。</p>
+    <p><b>H4（总量波动的来源）：</b>在总量层面，出口冲击是实际GDP增长波动的重要来源，但消费冲击的贡献更大；2009年与2020年分别表现为出口冲击主导与消费冲击主导。</p>
+  </div>
+
+  <h2>三、数据、变量与识别策略</h2>
+  <h3>（一）数据来源与样本</h3>
+  <p>数据取自RUCioD中国时间序列投入产出表（1981—2023，V2.0；中国人民大学应用经济学院，2026；编制方法见张红霞等，2021），统一为37个产品部门、43个年度、当年生产者价格、万元单位，底层为国家统计局历次投入产出基准表与延长表（编制细节见张红霞等，2021）。实际值折算用世界银行《世界发展指标》中国GDP平减指数（World Bank，2026；指标NY.GDP.DEFL.KD.ZG）与GDP增长率（NY.GDP.MKTP.KD.ZG）累积到1981年基期。 部门实际增加值增长率gw<sub>it</sub>为实际增加值相对上年的百分比变化，在1%和99%分位缩尾。原始面板37部门×43年=1591个观测；增长率需要上一年实际值，出口暴露滞后一期，Bartik工具变量与2008年DID又分别用到1995—1998年、2000—2007年的基期暴露，基准样本因此落在2000—2023年共24年、37部门、888个观测。SVAR用1982—2023年42个年度观测，跨部门长差分37个观测。样本漏斗见表1。</p>
+  <table>
+    <caption>表1　样本构建与数据说明</caption>
+    <thead><tr><th class="left">步骤</th><th>观测数</th><th class="left">说明</th></tr></thead>
+    <tbody>
+      <tr><td class="left">原始部门—年面板（1981—2023）</td><td>1,591</td><td class="left">37部门×43年，RUCioD V2.0</td></tr>
+      <tr><td class="left">实际增加值增长率可计算</td><td>1,554</td><td class="left">1981年无上期实际值，剔除37个观测</td></tr>
+      <tr><td class="left">基准面板（2000—2023）</td><td>888</td><td class="left">24年×37部门；控制变量与滞后暴露齐全</td></tr>
+      <tr><td class="left">再平衡DID面板（2000—2023）</td><td>888</td><td class="left">基期暴露取2000—2007年平均</td></tr>
+      <tr><td class="left">跨部门长差分</td><td>37</td><td class="left">2008—2023年均值减2000—2007年均值</td></tr>
+      <tr><td class="left">贝叶斯SVAR（1982—2023）</td><td>42</td><td class="left">实际出口、消费、投资与GDP增长率年度序列</td></tr>
+    </tbody>
+  </table>
+
+  <h3>（二）出口内容暴露的测算</h3>
+  <p>引言已给出外需暴露的概念：部门因出口而被动用的生产容量，含直接出口与上游供货两条渠道。其测度承接出口含量与全球价值链核算的文献（Hummels等，2001；Johnson和Noguera，2012；Koopman等，2014），并借用「暴露份额×宏观冲击」的构造逻辑（Bartik，1991；Autor等，2013）。记部门<i>i</i>在第<i>t</i>年的总产出为GO<sub>it</sub>，中间流量矩阵为Z<sub>ij,t</sub>，直接消耗系数A<sub>ij,t</sub>=Z<sub>ij,t</sub>/GO<sub>jt</sub>，Leontief逆矩阵L<sub>t</sub>=(I−A<sub>t</sub>)⁻¹（Leontief，1953；Miller和Blair，2009）。最终需求按用途拆成消费f<sup>C</sup><sub>t</sub>（居民与政府消费之和，即TC）、资本形成f<sup>I</sup><sub>t</sub>（GCF正部，避开个别部门存货变动为负）与出口f<sup>E</sup><sub>t</sub>（EX）。对每一类需求，x<sup>k</sup><sub>t</sub>=L<sub>t</sub>f<sup>k</sup><sub>t</sub>给出各部门为满足它而发生的直接与间接总产出。部门i的最终需求归属份额为：</p>
+  <div class="formula">s<sup>k</sup><sub>it</sub> = x<sup>k</sup><sub>it</sub> / Σ<sub>m∈{C,I,E}</sub> x<sup>m</sup><sub>it</sub>，&emsp;k∈{C,I,E}，&emsp;sC<sub>it</sub>+sI<sub>it</sub>+sE<sub>it</sub>=1</div>
+  <p>满足s<sup>C</sup><sub>it</sub>+s<sup>I</sup><sub>it</sub>+s<sup>E</sup><sub>it</sub>=1。核心解释变量为出口内容暴露sE<sub>it</sub>=s<sup>E</sup><sub>it</sub>，即外需暴露的可操作度量；sC<sub>it</sub>、sI<sub>it</sub>对应消费与投资内容暴露；对照变量是直接出口依赖dE<sub>it</sub>=EX<sub>it</sub>/GO<sub>it</sub>与间接出口暴露sEind<sub>it</sub>=max(sE<sub>it</sub>−dE<sub>it</sub>,0)。全文统一用「出口内容暴露」指代这一份额，与引言的「外需暴露」同义。口径上有两处必须说清。第一，RUCioD只给部门进口列，没有进口使用矩阵，故份额按「毛最终需求」计算，L<sub>t</sub>f<sup>k</sup><sub>t</sub>不剔除进口中间品含量：它量的是总产出内容依赖，不是严格意义上的国内增加值含量，加工贸易部门的国内含量因此偏高（Hummels等，2001；Johnson和Noguera，2012；Koopman等，2014）；本文关心产出被哪里吸收、冲击沿哪条链条传导，这一口径与之匹配，但解释量级时不能忘记其中包含进口含量。第二，s<sup>k</sup>的分母是三类最终需求内容之和Σ<sub>m</sub>x<sup>m</sup>，并非总产出GO：由于A<sub>t</sub>含进口中间投入，L<sub>t</sub>(f<sup>C</sup><sub>t</sub>+f<sup>I</sup><sub>t</sub>+f<sup>E</sup><sub>t</sub>)平均约为GO的1.29倍（2007年1.40倍），因此sE应读作「消费、投资、出口所引致的毛产出内容中出口占多大比重」，而不是「总产出中有多大比重被出口吸收」。若改用GO归一，2007年部门平均x<sup>E</sup>/GO为0.466，而本文sE为0.304；两者组内相关约0.91，排序接近而水平不同，引用量级时须注明分母。同理，dE以GO为分母、与sE不同源，二者之差只作近似，不能读成严格的间接出口含量；同分母的间接部分为(x<sup>E</sup><sub>it</sub>−EX<sub>it</sub>)/Σ<sub>m</sub>x<sup>m</sup><sub>it</sub>（2007年部门均值0.222，相当于sE的73%），截尾后的sEind均值为0.189，「超过一半的暴露来自上游供货」这一定性判断不变。变量定义见表2。</p>
+  <table>
+    <caption>表2　变量定义</caption>
+    <thead><tr><th class="left">变量</th><th class="left">经济含义</th><th class="left">构造方式</th><th class="left">来源/层级</th></tr></thead>
+    <tbody>
+      <tr><td class="left">gw<sub>it</sub></td><td class="left">部门实际增加值增长率</td><td class="left">VA<sup>real</sup><sub>it</sub>/VA<sup>real</sup><sub>i,t−1</sub>−1，1%/99%缩尾</td><td class="left">RUCioD+世界银行；部门×年</td></tr>
+      <tr><td class="left">sC<sub>it</sub></td><td class="left">消费内容暴露</td><td class="left">L<sub>t</sub>f<sup>C</sup><sub>t</sub>占L<sub>t</sub>(f<sup>C</sup>+f<sup>I</sup>+f<sup>E</sup>)的份额</td><td class="left">作者计算；部门×年</td></tr>
+      <tr><td class="left">sI<sub>it</sub></td><td class="left">投资内容暴露</td><td class="left">同上，以GCF正部为f<sup>I</sup><sub>t</sub></td><td class="left">作者计算；部门×年</td></tr>
+      <tr><td class="left">sE<sub>it</sub></td><td class="left">出口内容暴露</td><td class="left">同上，以EX为f<sup>E</sup><sub>t</sub></td><td class="left">作者计算；部门×年</td></tr>
+      <tr><td class="left">dE<sub>it</sub></td><td class="left">直接出口依赖</td><td class="left">EX<sub>it</sub>/GO<sub>it</sub></td><td class="left">作者计算；部门×年</td></tr>
+      <tr><td class="left">sEind<sub>it</sub></td><td class="left">间接出口暴露</td><td class="left">max(sE<sub>it</sub>−dE<sub>it</sub>,0)</td><td class="left">作者计算；部门×年</td></tr>
+      <tr><td class="left">gE<sub>t</sub>,gC<sub>t</sub>,gI<sub>t</sub></td><td class="left">实际出口/消费/投资增长率</td><td class="left">名义值用GDP平减指数折算后取百分比变化</td><td class="left">RUCioD+世界银行；年度</td></tr>
+      <tr><td class="left">XE<sub>it</sub></td><td class="left">出口传导交互项</td><td class="left">sE<sub>i,t−1</sub>×gE<sub>t</sub></td><td class="left">作者构造；部门×年</td></tr>
+      <tr><td class="left">ZE<sub>it</sub></td><td class="left">Bartik工具变量</td><td class="left">sE<sub>i,1995—1998</sub>×gE<sub>t</sub></td><td class="left">作者构造；部门×年</td></tr>
+      <tr><td class="left">Epre<sub>i</sub>,Cpre<sub>i</sub></td><td class="left">基期出口/消费暴露</td><td class="left">部门2000—2007年sE/sC均值</td><td class="left">作者构造；部门</td></tr>
+      <tr><td class="left">Epost<sub>it</sub>,Cpost<sub>it</sub></td><td class="left">再平衡交互项</td><td class="left">Epre<sub>i</sub>×1{t≥2008}；Cpre<sub>i</sub>×1{t≥2008}</td><td class="left">作者构造；部门×年</td></tr>
+      <tr><td class="left">Domar<sub>it</sub></td><td class="left">多玛权重</td><td class="left">GO<sub>it</sub>/GDP<sub>t</sub></td><td class="left">作者计算；部门×年</td></tr>
+      <tr><td class="left">Backward<sub>it</sub></td><td class="left">后向关联</td><td class="left">Leontief逆列和Σ<sub>j</sub>L<sub>ji,t</sub></td><td class="left">作者计算；部门×年</td></tr>
+      <tr><td class="left">Forward<sub>it</sub></td><td class="left">前向关联</td><td class="left">Leontief逆行和Σ<sub>j</sub>L<sub>ij,t</sub></td><td class="left">作者计算；部门×年</td></tr>
+    </tbody>
+  </table>
+  <p class="note">注：s<sup>k</sup>的分母为Σ<sub>m</sub>x<sup>m</sup>=L<sub>t</sub>(f<sup>C</sup><sub>t</sub>+f<sup>I</sup><sub>t</sub>+f<sup>E</sup><sub>t</sub>)，非GO；dE以GO归一，sEind为sE与dE之差的正部，两者分母不同源，只作近似分解，同分母的间接暴露见正文。</p>
+
+  <h3>（三）基准面板模型与Bartik工具变量</h3>
+  <p>基准模型为双向固定效应面板回归：</p>
+  <div class="formula">gw<sub>it</sub> = α<sub>i</sub> + γ<sub>t</sub> + β(sE<sub>i,t−1</sub>×gE<sub>t</sub>) + δ<sub>1</sub>Domar<sub>i,t−1</sub> + δ<sub>2</sub>Backward<sub>i,t−1</sub> + δ<sub>3</sub>Forward<sub>i,t−1</sub> + ε<sub>it</sub></div>
+  <p>α<sub>i</sub>为部门固定效应，γ<sub>t</sub>为年份固定效应，标准误按部门聚类以处理同一部门跨期相关（Bertrand等，2004）。β量的是出口内容暴露对全国出口增长冲击的放大程度：β&gt;0意味着出口扩张时高暴露部门增长更快，出口收缩时也更慢。回归控制滞后多玛权重、后向与前向关联，用来吸收部门规模与网络位置差异；水平项已被两类固定效应吸收，交互项的识别来自同一宏观冲击下不同暴露部门的差异化反应。</p>
+  <p>sE<sub>i,t-1</sub>虽为滞后项，仍可能受部门预期增长与出口结构内生调整影响；测量误差还会带来衰减偏误。为缓解内生性，本文构造Bartik移动份额工具变量： 基期sE<sub>i,1995—1998</sub>取1995—1998年均值，早于中国入世与本文样本期。识别可分别从「份额外生」（Goldsmith-Pinkham等，2020）与「冲击外生」（Borusyak等，2022）理解：基期暴露先于样本期定下，不受2000年后部门增长的反向作用；全国实际出口增长率对单个部门近似外生。移动份额设计的一般框架与推断问题见Bartik（1991）、Blanchard和Katz（1992）与Adão等（2019）；在37个部门聚类下，标准误对份额估计误差与跨部门相关较敏感，故后文同时报告基期、冲击定义与样本期间的扰动结果，并保留这一推断局限。排他性要求基期暴露只经当期出口内容暴露影响增长，回归中控制滞后多玛权重、前后向关联，以缓解基期暴露借网络位置的其他渠道发挥作用。弱工具变量用第一阶段统计量诊断（Stock和Yogo，2005；Olea和Pflueger，2013）。</p>
+
+  <h3>（四）2008年需求再平衡：连续处理DID与事件研究</h3>
+  <p>要检验2008年后出口内容暴露的增长效应是否改变，以部门2000—2007年平均出口内容暴露Epre<sub>i</sub>与消费内容暴露Cpre<sub>i</sub>构造连续处理DID：</p>
+  <div class="formula">gw<sub>it</sub> = α<sub>i</sub> + γ<sub>t</sub> + β<sub>E</sub>(Epre<sub>i</sub>×Post2008<sub>t</sub>) + β<sub>C</sub>(Cpre<sub>i</sub>×Post2008<sub>t</sub>) + δ′X<sub>i,t−1</sub> + ε<sub>it</sub></div>
+  <p>其中Post2008<sub>t</sub>=1{t≥2008}。Epre<sub>i</sub>与Cpre<sub>i</sub>在2008年前已定，β<sub>E</sub>、β<sub>C</sub>分别量高出口、高消费暴露部门在2008年后的相对增长变化。在此基础上，加入部门线性趋势及暴露与趋势交互，以排除部门自身趋势差异；以2007年为基期做事件研究，同时控制Epre<sub>i</sub>、Cpre<sub>i</sub>的年度交互；再用37部门2008—2023年均增长减2000—2007年均增长做长差分，控制前期平均增长。连续处理DID与事件研究的推断参照双重差分与移动份额文献（Bertrand等，2004；Borusyak等，2022；Borusyak和Hull，2023）；其识别前提是「若无2008年冲击，不同基期暴露部门的增长差保持稳定」，事件研究与前期趋势检验用来评估这一前提。</p>
+
+  <h3>（五）四变量贝叶斯SVAR</h3>
+  <p>为刻画最终需求冲击与总量增长的联合动态，构建四变量贝叶斯SVAR，顺序为实际出口增长率gE<sub>t</sub>、实际消费增长率gC<sub>t</sub>、实际资本形成增长率gI<sub>t</sub>与实际GDP增长率gdp<sub>t</sub>： VAR的宏观建模与贝叶斯估计传统见Sims（1980）、Litterman（1986）、Sims和Zha（1998）与Kilian和Lütkepohl（2017）；先验取正态—逆Wishart共轭形式：B<sub>0</sub>=0，V<sub>0</sub>=0.01I，S<sub>0</sub>=0.5·diag(Σ̂<sub>OLS</sub>)，ν<sub>0</sub>=6；后验抽样2000次，种子20240101。识别采用Cholesky递归约束（Rubio-Ramírez等，2010），按「外部出口冲击—国内消费—国内投资—总量产出」排序：出口冲击当期影响全部变量，消费冲击当期影响消费、投资与GDP，投资冲击当期影响投资与GDP，GDP自身冲击只作用于GDP。小国开放经济里出口更多由外部需求决定，消费与投资会对出口冲击作出当期反应，GDP是最终加总结果。基于后验抽样计算8期预测误差方差分解、累积脉冲响应与结构冲击e<sub>t</sub>=L<sub>s</sub>⁻¹u<sub>t</sub>（乘L<sub>s</sub>对角元折算为百分点）。42个年度观测偏短，本文更看重方差分解的排序与结构冲击的时期对应，不强调精确的脉冲响应乘数。</p>
+
+  <h2>四、特征事实与描述性证据</h2>
+  <p>表3给出2000—2023年基准样本的描述统计。实际增加值增长率均值10.0%、标准差17.3%，中位数8.3%，分布右偏。出口内容暴露均值0.232、标准差0.128；消费与投资内容暴露均值分别为0.391与0.376；直接出口依赖均值只有0.096，间接出口暴露均值0.140——平均意义上，出口暴露的一多半来自间接部分。后向与前向关联均值都接近2.897，标准差分别0.655与1.719，部门在供应链上的位置差异不小。多玛权重均值0.077、中位数0.065，同样右偏。</p>
+  <table>
+    <caption>表3　主要变量描述性统计（2000—2023年，N=888）</caption>
+    <thead><tr><th class="left">变量</th><th>均值</th><th>标准差</th><th>P5</th><th>P25</th><th>中位数</th><th>P75</th><th>P95</th></tr></thead>
+    <tbody>
+      <tr><td class="left">实际增加值增长率 gw</td><td>0.100</td><td>0.173</td><td>−0.159</td><td>0.017</td><td>0.083</td><td>0.155</td><td>0.425</td></tr>
+      <tr><td class="left">出口内容暴露 sE</td><td>0.232</td><td>0.128</td><td>0.014</td><td>0.139</td><td>0.230</td><td>0.303</td><td>0.471</td></tr>
+      <tr><td class="left">消费内容暴露 sC</td><td>0.391</td><td>0.228</td><td>0.102</td><td>0.209</td><td>0.356</td><td>0.509</td><td>0.899</td></tr>
+      <tr><td class="left">投资内容暴露 sI</td><td>0.376</td><td>0.203</td><td>0.046</td><td>0.241</td><td>0.358</td><td>0.493</td><td>0.748</td></tr>
+      <tr><td class="left">直接出口依赖 dE</td><td>0.096</td><td>0.129</td><td>0.000</td><td>0.007</td><td>0.045</td><td>0.140</td><td>0.343</td></tr>
+      <tr><td class="left">间接出口暴露 sEind</td><td>0.140</td><td>0.080</td><td>0.004</td><td>0.080</td><td>0.135</td><td>0.196</td><td>0.276</td></tr>
+      <tr><td class="left">多玛权重 Domar</td><td>0.077</td><td>0.061</td><td>0.005</td><td>0.028</td><td>0.065</td><td>0.115</td><td>0.204</td></tr>
+      <tr><td class="left">后向关联 Backward</td><td>2.897</td><td>0.655</td><td>1.792</td><td>2.397</td><td>2.926</td><td>3.427</td><td>3.908</td></tr>
+      <tr><td class="left">前向关联 Forward</td><td>2.897</td><td>1.719</td><td>1.096</td><td>1.591</td><td>2.521</td><td>3.816</td><td>6.173</td></tr>
+    </tbody>
+  </table>
+  <p class="note">注：按部门聚类的标准误在回归中使用；表中为标准差。所有增长率均为小数。</p>
+
+  <p>表4与图1、图2勾出1981—2023年的演变。消费占比从1981年的61.9%降至2007年的39.9%，后回升到2023年的48.4%；出口占比从7.4%升至2007年的28.5%，再落到16.3%；投资占比从30.7%升至2012年的37.7%后回落至35.3%。部门平均出口内容暴露同步从1981年的0.081升到2007年的0.304，2012年回到0.232，2023年为0.208；按总产出内容加权的出口暴露则从0.078升到0.320再降到0.189。直接出口依赖的起伏小得多（0.041→0.121→0.087），网络口径与直接口径的差额从1981年的0.040扩大到2007年的0.183，2023年仍有0.121——间接暴露始终不是小数。</p>
+  <table>
+    <caption>表4　最终需求结构与出口内容暴露的演变</caption>
+    <thead><tr><th>年份</th><th>消费占比</th><th>投资占比</th><th>出口占比</th><th>平均sE</th><th>加权sE</th><th>平均dE</th></tr></thead>
+    <tbody>
+      <tr><td>1981</td><td>0.619</td><td>0.307</td><td>0.074</td><td>0.081</td><td>0.078</td><td>0.041</td></tr>
+      <tr><td>1990</td><td>0.555</td><td>0.298</td><td>0.147</td><td>0.164</td><td>0.158</td><td>0.095</td></tr>
+      <tr><td>2000</td><td>0.539</td><td>0.285</td><td>0.176</td><td>0.184</td><td>0.193</td><td>0.089</td></tr>
+      <tr><td>2007</td><td>0.399</td><td>0.316</td><td>0.285</td><td>0.304</td><td>0.320</td><td>0.121</td></tr>
+      <tr><td>2012</td><td>0.417</td><td>0.377</td><td>0.207</td><td>0.232</td><td>0.235</td><td>0.085</td></tr>
+      <tr><td>2019</td><td>0.481</td><td>0.367</td><td>0.152</td><td>0.195</td><td>0.178</td><td>0.085</td></tr>
+      <tr><td>2023</td><td>0.484</td><td>0.353</td><td>0.163</td><td>0.208</td><td>0.189</td><td>0.087</td></tr>
+    </tbody>
+  </table>
+  <p class="note">注：消费、投资、出口占比分别为TC、GCF、EX占最终使用TFU的比重（全国合计）；平均sE与平均dE为37个部门简单平均，加权sE按部门总产出内容L<sub>t</sub>(f<sup>C</sup>+f<sup>I</sup>+f<sup>E</sup>)加权。</p>
+
+  <div class="figure"><img src="figures/fig1_final_demand_structure.png" alt="图1"><div class="figcap">图1　中国最终需求结构演变（1981—2023）</div></div>
+  <div class="figure"><img src="figures/fig2_export_exposure.png" alt="图2"><div class="figcap">图2　出口内容暴露的测算：网络口径与直接口径（1981—2023）</div></div>
+
+  <p>图2(b)挑出几个典型部门。2007年，通信电子（0.662）、纺织品（0.659）、仪器仪表（0.498）、纺织服装（0.460）、金属制品（0.417）、化学产品（0.404）与电气机械（0.402）排在前头；到2023年，纺织品（0.503）仍居第一，通信电子降到0.377，纺织服装（0.372）、电气机械（0.333）、通用设备（0.317）居中。金属制品、化学产品、通用设备这些上游部门在2007年出口内容暴露就超过0.38，靠给出口部门供应中间品被卷进外需链条；只看直接出口，它们的分量会被严重低估。图1与图2合起来说明，2008年前后最终需求结构与生产网络出口暴露同向转折，为后文回归与DID提供了必要的变异。</p>
+
+  <h2>五、实证结果</h2>
+  <h3>（一）基准回归：出口内容暴露与部门增长</h3>
+  <p>表5报告基准回归。第(1)列OLS交互项系数1.487（标准误0.416，t=3.57）。为缓解内生性，第(2)列用1995—1998年基期出口内容暴露构造Bartik工具变量，2SLS系数1.314（标准误0.455，t=2.89），第一阶段系数1.116（t=14.0，F=196.6），远离弱工具变量临界值。2SLS与OLS量级接近，说明这一设定下遗漏变量与测量误差的偏误有限。第(3)列把冲击换成实际出口增长率对AR(1)的残差，系数1.344（标准误0.451，t=2.98，F=147.9）；第(4)列改用直接出口依赖，系数降到0.893（标准误0.357，t=2.50），仍显著，但只有网络口径的约68%。</p>
+  <p>这个系数有多大？样本里sd(sE<sub>t-1</sub>)=0.128、sd(gE)=0.113，1.314×0.128×0.113≈0.0191：暴露与出口增长各升一个标准差，部门实际增加值增长约多1.9个百分点，相当于样本均值10.0%的19%。不是个别年份撑起来的：表6第(6)至(8)列剔除2008—2009年、剔除2020—2022年或缩到2000—2019年，系数都在1.2以上且显著。第(1)至(4)列控制变量里，滞后多玛权重约-1.1、后向关联约0.23、前向关联约-0.034；它们与固定效应一起吸收部门规模和位置，不宜作结构性解读。</p>
+  <table>
+    <caption>表5　出口内容暴露与部门增长：OLS与Bartik-IV（2000—2023）</caption>
+    <thead><tr><th class="left">变量</th><th>(1) OLS</th><th>(2) 2SLS</th><th>(3) 2SLS：AR(1)冲击</th><th>(4) 2SLS：直接出口依赖</th></tr></thead>
+    <tbody>
+      <tr><td class="left">核心交互项</td><td>1.487<sup>***</sup><br>(0.416)</td><td>1.314<sup>***</sup><br>(0.455)</td><td>1.344<sup>***</sup><br>(0.451)</td><td>0.893<sup>**</sup><br>(0.357)</td></tr>
+      <tr><td class="left">滞后多玛权重</td><td>−1.113<sup>***</sup><br>(0.304)</td><td>−1.102<sup>***</sup><br>(0.297)</td><td>−1.154<sup>***</sup><br>(0.297)</td><td>−1.082<sup>***</sup><br>(0.304)</td></tr>
+      <tr><td class="left">滞后后向关联</td><td>0.229<sup>***</sup><br>(0.037)</td><td>0.227<sup>***</sup><br>(0.037)</td><td>0.232<sup>***</sup><br>(0.038)</td><td>0.222<sup>***</sup><br>(0.037)</td></tr>
+      <tr><td class="left">滞后前向关联</td><td>−0.033<sup>**</sup><br>(0.015)</td><td>−0.034<sup>**</sup><br>(0.015)</td><td>−0.033<sup>**</sup><br>(0.014)</td><td>−0.034<sup>**</sup><br>(0.015)</td></tr>
+      <tr><td class="left">第一阶段系数</td><td></td><td>1.116<sup>***</sup><br>(0.080)</td><td>1.084<sup>***</sup><br>(0.089)</td><td>1.207<sup>***</sup><br>(0.065)</td></tr>
+      <tr><td class="left">第一阶段 F</td><td></td><td>196.6</td><td>147.9</td><td>344.2</td></tr>
+      <tr><td class="left">部门/年份固定效应</td><td>是/是</td><td>是/是</td><td>是/是</td><td>是/是</td></tr>
+      <tr><td class="left">观测数</td><td>888</td><td>888</td><td>888</td><td>888</td></tr>
+    </tbody>
+  </table>
+  <p class="note">注：括号内为按部门聚类的标准误；***、**、*分别表示1%、5%、10%显著性。第(1)列核心变量为XE=sE<sub>t−1</sub>×gE<sub>t</sub>；第(2)列工具变量为ZE=sE<sub>1995—1998</sub>×gE<sub>t</sub>；第(3)列冲击为AR(1)残差；第(4)列核心变量与工具变量分别以dE<sub>t−1</sub>与dE<sub>1995—1998</sub>替代sE。</p>
+
+  <h3>（二）稳健性检验</h3>
+  <p>表6从暴露口径、工具变量基期、冲击定义与样本期间四个方向做稳健性检验。为检验直接出口核算是否低估传导，第(2)列改用直接出口依赖，系数0.893（标准误0.357，F=344.2），显著但低于网络口径1.314。第(3)列把基期前推到1981年，系数升至1.776（标准误0.622，F=38.5），第一阶段明显变弱；第(4)列改2000—2004年基期，系数1.430（标准误0.413，F=934）；第(5)列AR(1)残差冲击1.344（标准误0.451）。第(6)列剔除2008—2009年得1.552（标准误0.541），第(7)列剔除2020—2022年得1.253（标准误0.443），第(8)列缩至2000—2019年得1.236（标准误0.448），均在5%及以上显著。另两组结果记在正文与附录B：以5年移动平均周期识别冲击，系数0.756（标准误0.496，t=1.53）；只留间接暴露sEind，系数1.121（标准误0.897，t=1.25）。后两组方向为正却精度不够，不能据此说间接渠道不重要——sEind测量误差大，又与直接暴露高度相关，单独使用等于丢信息。要拆开间接部分的独立贡献，得有进口使用矩阵或企业—产品层面的数据。</p>
+  <table>
+    <caption>表6　稳健性检验：出口内容暴露与部门增长</caption>
+    <thead><tr><th class="left">项目</th><th>(1) 基准</th><th>(2) 直接出口</th><th>(3) 基期1981</th><th>(4) 基期2000—04</th><th>(5) AR(1)冲击</th><th>(6) 剔除2008—09</th><th>(7) 剔除2020—22</th><th>(8) 2000—2019</th></tr></thead>
+    <tbody>
+      <tr><td class="left">系数</td><td>1.314<sup>***</sup></td><td>0.893<sup>**</sup></td><td>1.776<sup>***</sup></td><td>1.430<sup>***</sup></td><td>1.344<sup>***</sup></td><td>1.552<sup>***</sup></td><td>1.253<sup>***</sup></td><td>1.236<sup>***</sup></td></tr>
+      <tr><td class="left">标准误</td><td>(0.455)</td><td>(0.357)</td><td>(0.622)</td><td>(0.413)</td><td>(0.451)</td><td>(0.541)</td><td>(0.443)</td><td>(0.448)</td></tr>
+      <tr><td class="left">第一阶段 F</td><td>196.6</td><td>344.2</td><td>38.5</td><td>934.2</td><td>147.9</td><td>268.5</td><td>194.4</td><td>192.1</td></tr>
+      <tr><td class="left">观测数</td><td>888</td><td>888</td><td>888</td><td>888</td><td>888</td><td>814</td><td>777</td><td>740</td></tr>
+    </tbody>
+  </table>
+  <p class="note">注：所有回归均含部门与年份固定效应及滞后多玛权重、后向关联、前向关联，标准误按部门聚类。第(4)列基期暴露为2000—2004年均值；第(6)(7)列分别剔除全球金融危机与疫情年份。5年移动平均周期与仅间接暴露的结果见正文与附录B。</p>
+
+  <h3>（三）2008年需求再平衡：DID与事件研究</h3>
+  <p>表7 Panel A给出2008年连续处理DID。第(1)列基准设定中Epre×Post2008系数-0.264（标准误0.110，t=-2.39），Cpre×Post2008为0.124（标准误0.063，t=1.98）。按Epre标准差约0.13折算，相对于2000—2007年，2008年后高出口暴露部门年增长率约低3.4个百分点；消费暴露高的部门相对受益，但量级与显著性都弱一些。第(2)列加滞后前向关联后，出口系数-0.199（标准误0.090，t=-2.23），消费0.176（标准误0.061，t=2.90）。第(3)列加37个部门线性趋势，出口-0.303（标准误0.119，t=-2.54），消费降到0.100（标准误0.084，t=1.19），不再显著。第(4)列再加Epre、Cpre与趋势交互，出口-0.267（标准误0.097，t=-2.75），消费0.175（标准误0.072，t=2.43），趋势项本身都不显著（Etrend=0.006，标准误0.006；Ctrend=0.0002，标准误0.005）。第(5)列剔除2020—2022年，出口-0.306（标准误0.109）、消费0.096（不显著）；第(6)列限2000—2019年，出口-0.318（标准误0.115）、消费0.091（不显著）。</p>
+  <table>
+    <caption>表7　2008年需求再平衡：连续处理DID与长差分</caption>
+    <thead>
+      <tr><th class="left" colspan="7">Panel A：2000—2023年部门—年面板（被解释变量：gw<sub>it</sub>）</th></tr>
+      <tr><th class="left">变量</th><th>(1) 基准</th><th>(2) +前向</th><th>(3) 部门趋势</th><th>(4) 暴露×趋势</th><th>(5) 剔除2020—22</th><th>(6) 2000—2019</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="left">Epre×Post2008</td><td>−0.264<sup>**</sup><br>(0.110)</td><td>−0.199<sup>**</sup><br>(0.090)</td><td>−0.303<sup>**</sup><br>(0.119)</td><td>−0.267<sup>***</sup><br>(0.097)</td><td>−0.306<sup>***</sup><br>(0.109)</td><td>−0.318<sup>***</sup><br>(0.115)</td></tr>
+      <tr><td class="left">Cpre×Post2008</td><td>0.124<sup>**</sup><br>(0.063)</td><td>0.176<sup>***</sup><br>(0.061)</td><td>0.100<br>(0.084)</td><td>0.175<sup>**</sup><br>(0.072)</td><td>0.096<br>(0.062)</td><td>0.091<br>(0.062)</td></tr>
+      <tr><td class="left">控制变量</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td></tr>
+      <tr><td class="left">部门/年份固定效应</td><td>是/是</td><td>是/是</td><td>是/是</td><td>是/是</td><td>是/是</td><td>是/是</td></tr>
+      <tr><td class="left">观测数</td><td>888</td><td>888</td><td>888</td><td>888</td><td>777</td><td>740</td></tr>
+    </tbody>
+  </table>
+  <table style="margin-top:-8px;">
+    <thead>
+      <tr><th class="left" colspan="7">Panel B：跨部门长差分（N=37；被解释变量：2008—2023年均gw减2000—2007年均gw）</th></tr>
+      <tr><th class="left">变量</th><th colspan="3">(7) 仅暴露</th><th colspan="3">(8) 加入前期增长</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="left">Epre</td><td colspan="3">−0.046 (0.073)</td><td colspan="3">−0.099<sup>**</sup> (0.046)</td></tr>
+      <tr><td class="left">Cpre</td><td colspan="3">0.110<sup>**</sup> (0.054)</td><td colspan="3">0.009 (0.037)</td></tr>
+      <tr><td class="left">前期平均增长</td><td colspan="3"></td><td colspan="3">−1.117<sup>***</sup> (0.171)</td></tr>
+      <tr><td class="left">R²</td><td colspan="3">0.10</td><td colspan="3">0.80</td></tr>
+    </tbody>
+  </table>
+  <p class="note">注：括号内标准误；Panel A按部门聚类，Panel B为异方差稳健标准误；***、**、*分别表示1%、5%、10%显著性。Panel A各列均含滞后多玛权重与后向关联，第(2)—(6)列还含前向关联；第(3)列含37个部门线性趋势；第(4)列含Epre、Cpre与线性趋势的交互。</p>
+
+  <p>图3是事件研究。以2007年为基期，Epre年度系数在2000—2006年围绕零波动，2005年冲到0.618（t=1.43），2008—2009年转负（-0.403与-0.295），2010年后回升，2017—2019年再转负。2000—2007年线性前期趋势不显著（Epre×trend为-0.033，标准误0.036，t=-0.92；Cpre×trend为-0.010，t=-0.52），但前期系数联合检验F=20.83、p=0.004，主要就是2005年那一下。剔除2005年后，基准DID中Epre×Post2008降到-0.179（标准误0.129，t=-1.39）。所以对DID结论要留分寸：高出口暴露部门2008年后放缓的方向在部门趋势、暴露趋势、剔除疫情年份下都站得住，但2005年的异常波动提示-0.26不宜当成精确因果量级。Panel B的37部门长差分与此呼应：只放暴露时Epre为-0.046（标准误0.073）、Cpre为0.110（标准误0.054，t=2.05）；控制2000—2007年平均增长后，Epre变成-0.099（标准误0.046，t=-2.15），Cpre掉到0.009且不显著。出口的负效应不是前期高增长部门均值回归造出来的，消费的「缓冲」却经不起控制前期增长的检验。</p>
+  <div class="figure"><img src="figures/fig3_event_study.png" alt="图3"><div class="figcap">图3　2008年需求再平衡的事件研究</div></div>
+
+  <h3>（四）贝叶斯SVAR：方差分解、脉冲响应与结构冲击</h3>
+  <p>表8 Panel A是8期预测误差方差分解。GDP增长自身冲击只占2.8%（68%区间[2.1,3.7]），出口冲击29.3%（[18.3,41.3]），消费冲击60.3%（[48.9,70.7]），投资冲击7.0%（[5.0,10.0]）。出口增长几乎全由自身冲击解释（100.0%）；消费增长里出口占16.2%、消费占83.8%；投资增长里出口16.3%、消费35.2%、投资46.8%。消费冲击是GDP波动的最大来源，同时对投资有明显外溢；出口冲击给消费与投资各贡献约16%，外需与内需的联动由此看得见。</p>
+  <table>
+    <caption>表8　四变量贝叶斯SVAR：方差分解与结构冲击</caption>
+    <thead>
+      <tr><th class="left" colspan="5">Panel A：预测误差方差分解（h=8，中位数，%）</th></tr>
+      <tr><th class="left">被解释变量</th><th>出口冲击</th><th>消费冲击</th><th>投资冲击</th><th>GDP自身冲击</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="left">出口增长</td><td>100.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+      <tr><td class="left">消费增长</td><td>16.2</td><td>83.8</td><td>0.0</td><td>0.0</td></tr>
+      <tr><td class="left">投资增长</td><td>16.3</td><td>35.2</td><td>46.8</td><td>0.0</td></tr>
+      <tr><td class="left">GDP增长</td><td>29.3</td><td>60.3</td><td>7.0</td><td>2.8</td></tr>
+      <tr><td class="left">68%区间</td><td>[18.3,41.3]</td><td>[48.9,70.7]</td><td>[5.0,10.0]</td><td>[2.1,3.7]</td></tr>
+    </tbody>
+  </table>
+  <table style="margin-top:-8px;">
+    <thead>
+      <tr><th class="left" colspan="5">Panel B：结构性冲击估计（中位数，百分点）</th></tr>
+      <tr><th class="left">年份</th><th>出口冲击</th><th>消费冲击</th><th>投资冲击</th><th>GDP自身冲击</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="left">2007</td><td>−4.9</td><td>1.0</td><td>0.7</td><td>1.8</td></tr>
+      <tr><td class="left">2008</td><td>5.6</td><td>−4.4</td><td>3.5</td><td>−0.1</td></tr>
+      <tr><td class="left">2009</td><td>−23.4</td><td>2.6</td><td>10.9</td><td>−1.1</td></tr>
+      <tr><td class="left">2010</td><td>12.0</td><td>−1.2</td><td>6.9</td><td>0.6</td></tr>
+      <tr><td class="left">2015</td><td>−14.4</td><td>4.5</td><td>−8.0</td><td>0.5</td></tr>
+      <tr><td class="left">2019</td><td>−16.8</td><td>5.6</td><td>−10.3</td><td>−0.6</td></tr>
+      <tr><td class="left">2020</td><td>−5.1</td><td>−6.0</td><td>8.5</td><td>1.1</td></tr>
+      <tr><td class="left">2021</td><td>−5.4</td><td>0.6</td><td>5.4</td><td>1.7</td></tr>
+      <tr><td class="left">2023</td><td>−4.4</td><td>7.5</td><td>−8.2</td><td>−3.5</td></tr>
+    </tbody>
+  </table>
+  <p class="note">注：基于2000次后验抽样，随机种子20240101；VAR(2)+常数。Panel A方括号内为68%可信区间（仅对GDP增长行标注）；Panel B结构冲击为e<sub>t</sub>=L<sub>s</sub>⁻¹u<sub>t</sub>乘以L<sub>s</sub>对角元后的百分点值，出口冲击因排序第一，其后验分布退化、区间为零。</p>
+
+  <p>图4与表8 Panel B补上累积脉冲响应和结构冲击。GDP增长对四类冲击的8期累积响应中位数依次为：出口4.5个百分点（68%区间[3.4,5.8]）、消费6.3个百分点（[5.5,7.1]）、投资2.2个百分点（[1.9,2.5]）、GDP自身1.3个百分点（[1.2,1.5]）。年份对得上：2009年出口冲击约-23.4个百分点，是样本期最大负向出口冲击，同期投资约+10.9、消费约+2.6，四万亿投资与消费刺激对冲了外需塌方；2020年消费约-6.0、投资约+8.5、出口约-5.1，疫情冲击落在消费上，靠投资顶住；2015年与2019年则是出口与投资双双为负。部门层面的结论在这儿得到呼应：外需有实质影响，但解释力小于消费，且常被投资与消费的反向冲击抵消。递归识别依赖变量顺序，换序会改变29.3%这类点估计；42个年度观测也让可信区间偏宽，因此这里强调定性排序。</p>
+  <div class="figure"><img src="figures/fig4_svar.png" alt="图4"><div class="figcap">图4　四变量贝叶斯SVAR：累积脉冲响应、结构冲击与方差分解</div></div>
+
+  <h3>（五）假说—证据对照</h3>
+  <p>表9把四个假说与证据摆在一起。H1支持最强：OLS、2SLS、AR(1)冲击与各组稳健性设定下交互项都为正且显著。H2部分支持：网络口径1.314高于直接口径0.893，但间接部分单独估不准。H3部分支持：2008年后出口暴露的负效应多数设定下显著，消费正效应只在基准与暴露趋势设定里显著，部门趋势、剔除疫情与控制前期增长后转弱，事件研究还有2005年异常值。H4部分支持：出口占29.3%、消费占60.3%的排序清楚，2009与2020年冲击来源不同；精确份额受递归识别与短样本约束。</p>
+  <table>
+    <caption>表9　假说—证据对照</caption>
+    <thead><tr><th class="left">假说</th><th class="left">预期</th><th class="left">主要证据</th><th class="left">支持程度与含义</th></tr></thead>
+    <tbody>
+      <tr><td class="left">H1</td><td class="left">出口内容暴露放大外需冲击</td><td class="left">表5：2SLS系数1.314（0.455）***，F=196.6；AR(1)冲击1.344***；直接出口0.893**</td><td class="left"><b>支持</b>。高出口内容暴露部门对外需扩张与收缩均更敏感。</td></tr>
+      <tr><td class="left">H2</td><td class="left">网络口径优于直接出口依赖</td><td class="left">网络口径1.314 vs 直接口径0.893；仅间接暴露1.121（0.897），方向为正</td><td class="left"><b>部分支持</b>。网络口径解释力更强，间接部分精度有限。</td></tr>
+      <tr><td class="left">H3</td><td class="left">2008年后出口暴露转负、消费暴露转正</td><td class="left">DID基准−0.264**/0.124**；部门趋势−0.303**/0.100；暴露趋势−0.267***/0.175**；长差分−0.099**/0.009</td><td class="left"><b>部分支持</b>。出口负效应较稳健；消费正效应较弱；2005年异常值与前期联合检验需谨慎。</td></tr>
+      <tr><td class="left">H4</td><td class="left">出口冲击重要但消费冲击更大</td><td class="left">SVAR：出口29.3%，消费60.3%，投资7.0%；2009年出口−23.4pp，2020年消费−6.0pp</td><td class="left"><b>部分支持</b>。份额排序清晰，精确数值受递归识别与短样本限制。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>六、结论与政策含义</h2>
+  <h3>（一）主要结论</h3>
+  <p>用RUCioD 1981—2023年投入产出表构造逐年变化的内容暴露，2008年前后的部门与总量两层证据指向四点结论。1981—2007年出口内容暴露持续上升，2007年平均0.304约为直接出口依赖0.121的2.5倍，上游材料与装备部门经由供货被嵌进外需链条；2008年后两者回落，间接部分仍占相当比重。2000—2023年面板2SLS系数1.314（标准误0.455，第一阶段F=196.6），暴露升1个标准差、出口增长升1个标准差，部门增长多约1.9个百分点，约为样本均值的19%；换直接出口依赖、AR(1)冲击、基期或剔除危机年份都不改变方向。2008年后高出口暴露部门增长放缓，DID系数落在-0.20至-0.31，控制前期增长的长差分为-0.099；消费暴露的相对受益偏弱，加上2005年异常值，再平衡证据宜作提示性解读。四变量贝叶斯SVAR中出口冲击解释GDP增长方差29.3%、消费60.3%，出口对消费与投资也各贡献约16%；2009年主因是出口负冲击，2020年则是消费负冲击，投资两次都起到对冲。</p>
+  <h3>（二）政策含义</h3>
+  <p>政策含义可以落到部门和机制上。稳外贸的监测不能只盯直接出口企业：上游材料、装备与中间品部门的出口内容暴露明显高于直接出口依赖，外需波动会沿供货链传过去，部门监测宜同时跟踪两个口径，先把关键上游节点找出来。扩大居民消费对总量稳定有价值（习近平，2020；全国人大，2021）——SVAR里消费冲击是GDP波动的主要来源，2008年后高消费暴露部门相对更稳；但部门层面的缓冲证据偏弱，说明消费扩张的覆盖面与持续性还有空间，提高可支配收入、完善社保与消费环境比短期刺激更管用。评估需求结构转型也要有部门视角：同样的总量增速变化，落在纺织服装、通信电子、金属制品、通用设备上并不一样，产业链政策不宜「一刀切」。2009年与2020年的结构冲击还显示投资确实对冲了外需与消费负冲击，但长期依靠投资会改变需求结构、累积产能与债务压力。</p>
+  <h3>（三）局限与展望</h3>
+  <p>四方面局限需要说明。受RUCioD只提供进口列、没有进口使用矩阵的限制，三类内容暴露按毛最终需求口径计算，未剔除进口中间品含量，加工贸易部门的「国内含量」因此被高估；后续可接海关加工贸易数据或OECD ICIO表改做国内增加值口径。部门实际增加值用全国GDP平减指数统一折算，没有部门专属价格指数，实际增长率里可能掺进相对价格变动，分行业PPI或增加值平减指数可以改进。2008年DID的事件研究有2005年异常值，前期系数联合检验拒绝零假设，平行趋势并不完美；更外生的需求冲击（贸易政策变动、外部金融危机）或合成控制、交互固定效应值得尝试。SVAR只有42个年度观测且用递归识别，方差分解对排序敏感，扩展至季度数据、加入价格与政策变量，或改用符号约束与外部工具变量识别（Uhlig，2005；Arias等，2018），都是后续方向。即便如此，两点判断已经站得住：外需冲击不只落在直接出口部门，而是沿生产网络传导；2008年后的再平衡改变了高出口暴露部门的增长轨迹，只是消费缓冲在部门层面仍需更强识别。</p>
+
+  <h2>参考文献</h2>
+  <div class="refs">
+    <p>Acemoglu D, Carvalho V M, Ozdaglar A, Tahbaz-Salehi A. The network origins of aggregate fluctuations[J]. Econometrica, 2012, 80(5): 1977–2016.</p>
+    <p>Adão R, Kolesár M, Morales E. Shift-share designs: theory and inference[J]. Quarterly Journal of Economics, 2019, 134(4): 1949–2010.</p>
+    <p>Antràs P, Chor D. Organizing the global value chain[J]. Econometrica, 2013, 81(6): 2121–2204.</p>
+    <p>Arias J E, Rubio-Ramírez J F, Waggoner D F. Inference based on structural vector autoregressions identified with sign and zero restrictions: theory and applications[J]. Econometrica, 2018, 86(2): 685–720.</p>
+    <p>Autor D H, Dorn D, Hanson G H. The China syndrome: local labor market effects of import competition in the United States[J]. American Economic Review, 2013, 103(6): 2121–2168.</p>
+    <p>Baqaee D R, Farhi E. The macroeconomic impact of microeconomic shocks: beyond Hulten's theorem[J]. Econometrica, 2019, 87(4): 1155–1203.</p>
+    <p>Bartik T J. Who Benefits from State and Local Economic Development Policies?[M]. Kalamazoo: W.E. Upjohn Institute, 1991.</p>
+    <p>Bems R, Johnson R C, Yi K M. The great trade collapse[J]. Annual Review of Economics, 2013, 5: 375–400.</p>
+    <p>Bertrand M, Duflo E, Mullainathan S. How much should we trust differences-in-differences estimates?[J]. Quarterly Journal of Economics, 2004, 119(1): 249–275.</p>
+    <p>Blanchard O J, Katz L F. Regional evolutions[J]. Brookings Papers on Economic Activity, 1992, 1992(1): 1–75.</p>
+    <p>Borusyak K, Hull P, Jaravel X. Quasi-experimental shift-share research designs[J]. Review of Economic Studies, 2022, 89(1): 181–213.</p>
+    <p>Borusyak K, Hull P. Nonrandom exposure to exogenous shocks[J]. Econometrica, 2023, 91(6): 2155–2185.</p>
+    <p>Brandt L, Van Biesebroeck J, Wang L, Zhang Y. WTO accession and performance of Chinese manufacturing firms[J]. American Economic Review, 2017, 107(9): 2784–2820.</p>
+    <p>Carvalho V M, Tahbaz-Salehi A. Production networks: a primer[J]. Annual Review of Economics, 2019, 11: 635–663.</p>
+    <p>Carvalho V M, Nirei M, Saito Y U, Tahbaz-Salehi A. Supply chain disruptions: evidence from the Great East Japan Earthquake[J]. Quarterly Journal of Economics, 2021, 136(2): 1255–1321.</p>
+    <p>Domar E D. Capital Accumulation and Economic Growth[M]//Friedman D C. The Theory of Capital. New York: St. Martin's Press, 1961: 177–222.</p>
+    <p>Eaton J, Kortum S, Neiman B, Romalis J. Trade and the global recession[J]. American Economic Review, 2016, 106(11): 3401–3438.</p>
+    <p>Fajgelbaum P D, Goldberg P K, Kennedy P J, Khandelwal A K. The return to protectionism[J]. Quarterly Journal of Economics, 2020, 135(1): 1–55.</p>
+    <p>Gabaix X. The granular origins of aggregate fluctuations[J]. Econometrica, 2011, 79(3): 733–772.</p>
+    <p>Goldsmith-Pinkham P, Sorkin I, Swift H. Bartik instruments: what, when, why, and how[J]. American Economic Review, 2020, 110(8): 2586–2624.</p>
+    <p>Handley K, Limão N. Policy uncertainty, trade, and welfare: theory and evidence for China and the United States[J]. American Economic Review, 2017, 107(9): 2731–2783.</p>
+    <p>Hirschman A O. The Strategy of Economic Development[M]. New Haven: Yale University Press, 1958.</p>
+    <p>Hulten C R. Growth accounting with intermediate inputs[J]. Review of Economic Studies, 1978, 45(3): 511–518.</p>
+    <p>Hummels D, Ishii J, Yi K M. The nature and growth of vertical specialization in world trade[J]. Journal of International Economics, 2001, 54(1): 75–96.</p>
+    <p>Johnson R C, Noguera G. Accounting for intermediates: production sharing and trade in value added[J]. Journal of International Economics, 2012, 86(2): 224–236.</p>
+    <p>Kilian L, Lütkepohl H. Structural Vector Autoregressive Analysis[M]. Cambridge: Cambridge University Press, 2017.</p>
+    <p>Koopman R, Wang Z, Wei S J. Tracing value-added and double counting in gross exports[J]. American Economic Review, 2014, 104(2): 459–494.</p>
+    <p>Leontief W W. Studies in the Structure of the American Economy[M]. New York: Oxford University Press, 1953.</p>
+    <p>Litterman R B. Forecasting with Bayesian vector autoregressions: five years of experience[J]. Journal of Business &amp; Economic Statistics, 1986, 4(1): 25–38.</p>
+    <p>Long J B, Plosser C I. Real business cycles[J]. Journal of Political Economy, 1983, 91(1): 39–69.</p>
+    <p>Miller R E, Blair P D. Input-Output Analysis: Foundations and Extensions[M]. 2nd ed. Cambridge: Cambridge University Press, 2009.</p>
+    <p>Olea J L M, Pflueger C E. A robust test for weak instruments[J]. Journal of Business &amp; Economic Statistics, 2013, 31(3): 358–369.</p>
+    <p>Pierce J R, Schott P K. The surprisingly swift decline of US manufacturing employment[J]. American Economic Review, 2016, 106(7): 1632–1662.</p>
+    <p>Rasmussen P N. Studies in Inter-Sectoral Relations[M]. Copenhagen: G.E.C. Gad, 1956.</p>
+    <p>Rubio-Ramírez J F, Waggoner D F, Zha T. Structural vector autoregressions: theory of identification and algorithms for inference[J]. Review of Economic Studies, 2010, 77(2): 665–696.</p>
+    <p>Sims C A. Macroeconomics and reality[J]. Econometrica, 1980, 48(1): 1–48.</p>
+    <p>Sims C A, Zha T. Bayesian methods for dynamic multivariate models[J]. International Economic Review, 1998, 39(4): 949–968.</p>
+    <p>Stock J H, Yogo M. Testing for weak instruments in linear IV regression[M]// Andrews D W K, Stock J H. Identification and Inference for Econometric Models. Cambridge: Cambridge University Press, 2005: 80–108.</p>
+    <p>Uhlig H. What are the effects of monetary policy on output? Results from an agnostic identification procedure[J]. Journal of Monetary Economics, 2005, 52(2): 381–419.</p>
+    <p>黄益平, 徐诗语, 余昌华, 杜浩锋, 伍晓鹰. 生产网络视角下的中国经济周期[J]. 经济研究, 2024, 59(9): 42–61.</p>
+    <p>张红霞, 夏明, 苏汝劼, 林晨. 中国时间序列投入产出表的编制：1981—2018[J]. 统计研究, 2021, 38(11): 3–23.</p>
+    <p>中国人民大学应用经济学院. RUCioD中国时间序列投入产出表（1981—2023，V2.0）[DB]. 2026.</p>
+    <p>国务院. 进一步扩大内需、促进经济增长的十项措施（2008年11月5日国务院常务会议）[Z]. 新华社, 2008.</p>
+    <p>习近平. 国家中长期经济社会发展战略若干重大问题[J]. 求是, 2020(21).</p>
+    <p>中华人民共和国国民经济和社会发展第十四个五年规划和2035年远景目标纲要[Z]. 2021-03-13.</p>
+    <p>World Bank. World Development Indicators: GDP deflator (NY.GDP.DEFL.KD.ZG) and GDP growth (NY.GDP.MKTP.KD.ZG), China, 1981–2023[DB/OL]. Washington, DC: World Bank, 2026.</p>
+  </div>
+
+  <h2>附录A　数据、代码与复现说明</h2>
+  <p>全部原始数据、整理数据、代码与表格存放于交付文件夹。复现顺序为：在包根目录执行 <code>python code/run_all.py</code>，依次运行 01_parse_io.py（解析43张投入产出表）、02_network_metrics.py（Leontief逆、多玛权重、前后向关联与缩尾增长率）、03_final_demand_content.py（消费/投资/出口内容暴露与国家需求序列）、04_descriptives.py（样本漏斗与描述统计）、05_panel_transmission.py（基准OLS/2SLS）、06_rebalancing_did.py（DID、事件研究、长差分）、07_robustness.py（稳健性）、08_svar.py（贝叶斯SVAR）、09_charts.py（图1—图4）、10_export_data.py（整理Excel数据集）。整理后的多工作表数据集为 <code>data/RUCioD_最终需求暴露与产业增长_整理数据集.xlsx</code>，所有回归表存于 <code>data/tables/</code>，代码输出与日志存于 <code>code/output/</code>。</p>
+
+  <h2>附录B　补充稳健性说明</h2>
+  <p>（1）5年移动平均周期：以实际出口增长率对其5年移动平均的偏离作为冲击，2SLS系数0.756（标准误0.496，t=1.53），方向一致但精度下降。（2）仅间接出口暴露：以sEind=max(sE-dE,0)替代sE，2SLS系数1.121（标准误0.897，t=1.25），第一阶段F=195；为正却不显著，说明间接暴露的独立效应受测量误差拖累。（3）剔除2005年：基准DID中Epre×Post2008系数-0.179（标准误0.129，t=-1.39），方向不变、显著性下降，与事件研究里2005年正系数对应，提示再平衡量级对年份敏感。（4）工具变量基期1981年：系数1.776（标准误0.622，F=38.5），方向与显著性保持，但第一阶段弱于1995—1998年基期，故基准取后者。（5）直接出口依赖口径下AR(1)冲击：系数1.044（标准误0.368，t=2.83），与网络口径一致。核心结论对口径与样本扰动总体稳健；间接渠道与2005年异常值仍需后续研究厘清。</p>
+
+  <div class="footer">论文交付包 · 新论题 · 配套 LaTeX 源文件见 paper/main.tex；数据与代码见包内 data/ 与 code/ 目录。</div>
+</div>
+</body>
+</html>

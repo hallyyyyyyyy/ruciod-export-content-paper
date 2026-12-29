@@ -1,0 +1,32 @@
+# 密钥与环境
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 临时与备份
+*.tmp
+*.bak
+~$*
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+
+# 原始受限数据（严禁上传 GitHub，仅随内部网盘完整包提交；S11 红线）
+data/raw/RUCioD_1981-2023_V2.0.xlsx

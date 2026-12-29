@@ -1,0 +1,39 @@
+S4 第一步语料清单（2023 年前中文期刊原文，8 篇，全部已验证可抽取中文正文）
+======================================================================
+
+01 | 世界经济 2010 年第 4 期 | 姚枝仲、田丰、苏庆义《中国出口的收入和价格弹性》
+    子目录：世界经济_2010
+    主题：出口需求收入/价格弹性、外需冲击
+02 | 世界经济 2018 年第 11 期 | 唐宜红、张鹏杨、梅冬州《全球价值链嵌入与国际经济周期联动：基于增加值贸易视角》
+    子目录：世界经济_2018
+    主题：增加值贸易、GVC 嵌入、经济周期联动
+03 | 世界经济 2018 年第 4 期 | 段玉婉、杨翠红《基于不同贸易方式生产异质性的中国地区出口增加值分解》
+    子目录：世界经济_2018
+    主题：投入产出模型、出口增加值分解
+04 | 世界经济 2018 年第 11 期 | 《地区环境立法是否会促进企业出口》
+    子目录：世界经济_2018
+    主题：企业出口的实证识别与稳健性
+05 | 中国工业经济 2022 年第 10 期 | 王孝松、陈金至、武睆、闫帅《汇率波动、全球价值链嵌入与中国企业出口》
+    子目录：中国工业经济_2022
+    主题：GVC 嵌入、汇率波动、出口机制检验
+06 | 国际经贸探索 2018 年第 4 期 | 许明《中国出口企业低加成率之谜及其形成机制——基于资源配置的视角》
+    子目录：国际经贸探索_2018
+    主题：出口加成率、资源配置、机制分解
+07 | 国际贸易 2019 年第 2 期 | 王欠欠、夏杰长《全球价值链视角下中国旅游贸易测算分析》
+    子目录：国际贸易_2019
+    主题：GVC 增加值出口测算与参与度指数
+08 | 经济学（季刊）2018 年第 18 卷第 1 期 | 倪红福、龚六堂、夏杰长《什么削弱了中国出口价格竞争力？——基于全球价值链分行业实际有效汇率新方法》
+    子目录：经济学季刊_2018
+    主题：全球价值链实际有效汇率、出口价格竞争力
+
+质检结果：8 篇均为文本型 PDF，共可抽取约 497 条符合词典银行规则的主—谓—宾句式，
+足以支撑 S4 验收要求（corpus_lexicon.jsonl ≥ 150 条、每条含 source 且 year ≤ 2023）。
+
+S4 第二步按子目录逐次摄入（每篇子目录对应真实期刊与年份）：
+  Set-Location "C:\Users\niuac\Desktop\论文交付包_新论题\dict_bank"
+  & "D:\anaconda\python.exe" ingest_corpus.py --dir corpus\世界经济_2010 --journal 世界经济 --year 2010 --out corpus_lexicon.jsonl
+  & "D:\anaconda\python.exe" ingest_corpus.py --dir corpus\世界经济_2018 --journal 世界经济 --year 2018 --out corpus_lexicon.jsonl
+  & "D:\anaconda\python.exe" ingest_corpus.py --dir corpus\中国工业经济_2022 --journal 中国工业经济 --year 2022 --out corpus_lexicon.jsonl
+  & "D:\anaconda\python.exe" ingest_corpus.py --dir corpus\国际经贸探索_2018 --journal 国际经贸探索 --year 2018 --out corpus_lexicon.jsonl
+  & "D:\anaconda\python.exe" ingest_corpus.py --dir corpus\国际贸易_2019 --journal 国际贸易 --year 2019 --out corpus_lexicon.jsonl
+  & "D:\anaconda\python.exe" ingest_corpus.py --dir corpus\经济学季刊_2018 --journal 经济学季刊 --year 2018 --out corpus_lexicon.jsonl

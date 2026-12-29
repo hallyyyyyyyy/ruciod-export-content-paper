@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人工润色指导说明（本机优化版）｜外需暴露的沿链传导与增长再平衡</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1f2328; --ink2:#57606a; --line:#e3e6ea;
+    --brand:#1f5fd6; --brand-soft:#e8f0fe; --ok:#1a7f4b; --ok-soft:#e6f4ec; --warn:#b45309; --warn-soft:#fdf1df;
+    --danger:#b42318; --danger-soft:#fef3f2; --code:#f2f4f7; --radius:12px; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7;font-size:15px}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .topbar .t{font-weight:700;font-size:15px;white-space:nowrap}
+  .topbar .t small{display:block;font-weight:400;color:var(--ink2);font-size:12px}
+  .prog{flex:1;min-width:170px;display:flex;align-items:center;gap:10px}
+  .bar{flex:1;height:8px;background:#e9ecf1;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f5fd6,#42a5f5);border-radius:99px;transition:width .25s}
+  .prog b{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 13px;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .btn:hover{border-color:#c9d2dd;background:#fafbfc}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:#1a52bb}
+  .btn.ghost{color:var(--ink2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 20px 80px}
+  .hero{background:linear-gradient(135deg,#eef4ff 0%,#f7f9fc 60%,#fff 100%);border:1px solid var(--line);border-radius:16px;padding:25px 28px;margin-bottom:18px}
+  .hero .tag{display:inline-block;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;letter-spacing:.3px}
+  .hero h1{font-size:24px;line-height:1.35;margin:11px 0 6px}
+  .hero .sub{color:var(--ink2);font-size:14.5px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13.5px;color:var(--ink2)}
+  .hero .meta b{color:var(--ink)}
+  .path,code.inl{font-family:Consolas,Menlo,monospace;background:var(--code);padding:1px 6px;border-radius:6px;font-size:12.7px;color:#0b3d91;word-break:break-all}
+  .hero .path{background:#fff;border:1px solid var(--line)}
+  nav.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px}
+  nav.chips a{text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:99px;font-size:13px}
+  nav.chips a:hover{color:var(--brand);border-color:#bcd0f5;background:var(--brand-soft)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px 24px;margin-bottom:18px;scroll-margin-top:86px}
+  h2{font-size:19px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+  h2 .no{font-size:12.5px;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:6px;font-family:Consolas,monospace;font-weight:700}
+  h3{font-size:15.5px;margin:22px 0 8px;padding-left:10px;border-left:3px solid var(--brand)}
+  h4{font-size:14px;margin:16px 0 6px;color:var(--ink)}
+  p{margin:8px 0}
+  .lead{color:var(--ink2);font-size:14px;margin:0 0 12px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 6px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#f7f9fb;font-weight:600;color:var(--ink2);font-size:12.8px;white-space:nowrap}
+  tr:hover td{background:#fbfcfe}
+  .tbl-wrap{overflow-x:auto}
+  .hint{background:var(--brand-soft);border:1px solid #cfe0fb;border-radius:10px;padding:10px 14px;font-size:13.5px;margin:10px 0}
+  .hint.warn{background:var(--warn-soft);border-color:#f3d9ae}
+  .hint.ok{background:var(--ok-soft);border-color:#bfe3cd}
+  .hint.danger{background:var(--danger-soft);border-color:#fecdca;color:#7a271a}
+  .hint b{color:inherit}
+  .codewrap{position:relative;margin:8px 0 12px}
+  .codewrap pre{margin:0;background:#0f172a;color:#e6edf7;border-radius:10px;padding:13px 15px;overflow:auto;font-family:Consolas,Menlo,monospace;font-size:12.6px;line-height:1.65;white-space:pre}
+  .codewrap pre .c{color:#8fa3bf}
+  .codewrap .copy{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#dbe6f6;font-size:12px;padding:3px 9px;border-radius:7px;cursor:pointer;font-family:inherit}
+  .codewrap .copy:hover{background:rgba(255,255,255,.2)}
+  .codewrap .copy.done{background:#1a7f4b;border-color:#1a7f4b;color:#fff}
+  ul,ol{margin:6px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  li::marker{color:var(--ink2)}
+  .task{display:flex;gap:9px;align-items:flex-start;margin:5px 0;font-size:14px}
+  .task input{margin-top:4px;width:15px;height:15px;accent-color:var(--brand);flex:none;cursor:pointer}
+  .task.done>span{color:var(--ink2);text-decoration:line-through;text-decoration-color:#b8c2cc}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mini{border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#fbfcfe}
+  .mini h4{margin:0 0 4px;font-size:13.5px}
+  .mini p{margin:2px 0;font-size:13px;color:var(--ink2)}
+  .pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;background:#eef1f5;color:var(--ink2);margin-right:5px;white-space:nowrap}
+  .pill.ok{background:var(--ok-soft);color:var(--ok)}
+  .pill.wa{background:var(--warn-soft);color:var(--warn)}
+  .pill.dg{background:var(--danger-soft);color:var(--danger)}
+  .pill.bl{background:var(--brand-soft);color:var(--brand)}
+  .step{border-top:1px dashed var(--line);padding-top:6px;margin-top:20px}
+  .step:first-of-type{border-top:0}
+  .step h3{margin-top:12px}
+  .step h3 .time{font-weight:400;color:var(--ink2);font-size:12.5px;margin-left:6px;border:0}
+  .accept{margin-top:8px;background:#f7fbf8;border:1px solid #d5eadc;border-radius:9px;padding:8px 12px;font-size:13.3px}
+  .accept b{color:var(--ok)}
+  .quote{border-left:3px solid #c9d2dd;margin:8px 0;padding:6px 12px;background:#fafbfc;color:var(--ink2);font-size:13.3px}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+  .kpi .box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfcfe}
+  .kpi .box b{display:block;font-size:20px;color:var(--brand);line-height:1.25}
+  .kpi .box span{font-size:12px;color:var(--ink2)}
+  footer{text-align:center;color:var(--ink2);font-size:12.5px;padding:14px 0 4px}
+  @media (max-width:760px){.grid2,.kpi{grid-template-columns:1fr}section{padding:18px 16px}.hero{padding:20px 18px}.hero h1{font-size:20px}.topbar .t{width:100%}}
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .topbar{position:static;background:#fff}
+    .topbar .btn,.copy,nav.chips{display:none!important}
+    .wrap{max-width:none;padding:0}
+    section,.hero{box-shadow:none;border-color:#ccc;page-break-inside:auto}
+    .step,.codewrap,.hint{page-break-inside:avoid}
+    .codewrap pre{background:#f4f5f7;color:#111;border:1px solid #ddd;white-space:pre-wrap}
+    a{color:inherit;text-decoration:none}
+    .bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="t">人工润色指导说明 · 本机优化版<small>外需暴露的沿链传导与增长再平衡</small></div>
+    <div class="prog"><div class="bar"><i id="barFill"></i></div><b id="progText">0 / 0</b></div>
+    <button class="btn ghost" id="resetBtn" type="button">重置勾选</button>
+    <button class="btn primary" id="printBtn" type="button">打印 / 导出 PDF</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="tag">按本机配置 + 新论题交付包定制 · 2026-12-26</span>
+    <h1>外需暴露的沿链传导与增长再平衡<br>——基于中国 1981—2023 年投入产出表的出口内容分析</h1>
+    <div class="sub">本版据<b>这台电脑的真实软件与路径</b>、桌面《论文交付包_新论题.zip》及课程《论文标准说明》重写，并按赶时间实际流程精简为「<b>S4 词典银行 → S5 Overleaf 左码右 PDF 直接改稿 → S6 同步本地与终版排版</b>」；去掉逐段批注与必改段清单，原有勾选进度完整保留。本文件已同步覆盖交付包 <code class="inl">docs/人工润色指导说明.html</code>。</div>
+    <div class="meta">
+      <span>解压后工作根目录 <span class="path">C:/Users/niuac/Desktop/论文交付包_新论题</span></span>
+      <span>已验证解释器 <b>D:/anaconda/python.exe（3.13.9）</b></span>
+      <span>复现实测 <b>33.3 秒 · 62/62 通过</b></span>
+      <span>摘要 <b>299 字</b>（≤300）</span>
+      <span>参考文献 <b>39 条</b></span>
+    </div>
+  </div>
+
+  <nav class="chips">
+    <a href="#s0">00 本机文件地图</a><a href="#s1">01 软件状态</a><a href="#s2">02 网站</a><a href="#s3">03 环境与复现</a>
+    <a href="#s4">04 命令速查</a><a href="#s5">05 十二步流程</a><a href="#s6">06 七条法则</a>
+    <a href="#s7">07 提示词</a><a href="#s8">08 常见坑</a><a href="#s9">09 验收清单</a>
+  </nav>
+
+  <!-- ============ 00 ============ -->
+  <section id="s0">
+    <h2><span class="no">00</span>本机文件地图与用法（先读这一节）</h2>
+    <p class="lead">这台电脑上同时存在<strong>旧论题</strong>和<strong>新论题</strong>两套指南，务必不要混用：旧版写的是「网络位置、冲击传导与经济周期波动」，还包含 harness 与 50 题评测；本次提交以<strong>新论题包</strong>为准。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:34%">文件 / 位置</th><th style="width:14%">状态</th><th>用途与处理建议</th></tr></thead>
+        <tbody>
+          <tr><td><code>C:\Users\niuac\Desktop\论文交付包_新论题.zip</code></td><td><span class="pill bl">源包</span></td><td>新论题完整交付包（14.8 MB，105 个文件）。<b>先解压再操作</b>，见下方命令。</td></tr>
+          <tr><td><code>C:\Users\niuac\Desktop\论文交付包_新论题\</code></td><td><span class="pill wa">待解压</span></td><td>建议的工作根目录，下文统一记为 <code class="inl">PKG</code>。解压后把本优化版复制到 <code class="inl">PKG\docs\人工润色指导说明.html</code> 覆盖旧版。</td></tr>
+          <tr><td><code>C:\Users\niuac\Desktop\人工润色指导说明_优化版.html</code></td><td><span class="pill ok">本文件</span></td><td>即当前指南；可勾选进度（浏览器本地保存）、一键复制命令、打印成 PDF。</td></tr>
+          <tr><td><code>C:\Users\niuac\Desktop\人工润色指导说明.html</code><br><code>...\人工润色指导说明.md</code><br><code>...\人工润色指南.docx</code></td><td><span class="pill dg">旧论题</span></td><td>内容为「网络位置、冲击传导与经济周期波动」+ harness/题集，<b>仅留作历史参考</b>，不要照其路径与数字操作。</td></tr>
+          <tr><td><code>C:\Users\niuac\Desktop\README(1).md</code></td><td><span class="pill ok">同新包</span></td><td>与 <code class="inl">PKG\README.md</code> 内容一致（新论题说明）；其中根目录仍写着生成时的 <code class="inl">C:/Users/Administrator/...</code>，本机请按 <code class="inl">PKG</code> 理解。</td></tr>
+          <tr><td><code>C:\Users\niuac\Documents\WXWork\1688857322613502\Cache\File\2026-12\论文标准说明.html</code></td><td><span class="pill ok">考核标准</span></td><td>课程《论文与 Harness Agent 考核标准说明》：AI 率 &lt;15%、人工率 &gt;85%、摘要 ≤300 字、2023 年前顶刊语料、双通道提交等。</td></tr>
+          <tr><td><code>C:\Users\niuac\WorkBuddy\2026-12-26-13-14-30\_inspect\论文交付包\</code></td><td><span class="pill wa">旧包副本</span></td><td>早前的旧论题检视副本，与本任务无关。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hint warn"><b>范围对齐：</b>课程总标准中 A3 为「双 harness + 100/50 题评测」，但新论题 <code class="inl">README.md</code> 明确写明「按本次要求，交付包<b>不包含 agent harness、评测题集与成本对比中的 harness 部分</b>」。因此本指南聚焦 A1 论文包、A2 写作规范、A4 体例与三份加分项文档；若课堂另有新通知要求 harness，再单独补充，不要照旧版指南硬套。</div>
+
+    <h3>0.1 解压到桌面（保持中文文件名正常）</h3>
+    <p>该 zip 使用 GBK 编码文件名且未带 UTF-8 标记：用 <b>Windows 资源管理器「全部解压缩」</b>或 PowerShell 的 <code class="inl">Expand-Archive</code> 可正确显示中文；用 Python 自带 <code class="inl">zipfile</code> 直接解压会出现乱码，请勿使用。</p>
+    <div class="codewrap"><button class="copy" type="button">复制</button><pre><code><span class="c"># PowerShell：解压 zip 到桌面，生成 C:\Users\niuac\Desktop\论文交付包_新论题</span>
+Expand-Archive -LiteralPath "C:\Users\niuac\Desktop\论文交付包_新论题.zip" -DestinationPath "C:\Users\niuac\Desktop" -Force
+
+<span class="c"># 把本指南放进包内 docs（覆盖旧版，便于随包提交）</span>
+Copy-Item "C:\Users\niuac\Desktop\人工润色指导说明_优化版.html" "C:\Users\niuac\Desktop\论文交付包_新论题\docs\人工润色指导说明.html" -Force</code></pre></div>
+    <div class="kpi">
+      <div class="box"><b>12 步</b><span>S0 → S11，逐步勾选</span></div>
+      <div class="box"><b>33.3 s</b><span>本机实测一键复现耗时</span></div>
+      <div class="box"><b>62 / 62</b><span>金标准数值校验通过</span></div>
+      <div class="box"><b>&lt; 15%</b><span>朱雀 AI 率目标（人工率 &gt;85%）</span></div>
+    </div>
+    <div class="hint"><b>顺序原则（赶时间精简版）：</b>先让数字跑通并核对（S0–S3）→ 词典银行一次性备好（S4）→ <b>直接在 Overleaf 左码右 PDF 界面人工改稿</b>（S5，改完自动重编、所见即所得）→ 定稿后下载源码与 PDF 同步回本地（S6）→ 检测、终检、打包（S7–S11）。<b>不写逐段批注、不列 12 段必改清单、不改本地 VS Code 里的正文</b>——数字口径先锁死，后面才不会返工。</div>
+  </section>
+
+  <!-- ============ 01 ============ -->
+  <section id="s1">
+    <h2><span class="no">01</span>本机软件清单：已装 / 免装 / 待办</h2>
+    <p class="lead">以下为在这台电脑上实际核查的结果，不需要重复安装已存在的软件。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:20%">软件</th><th style="width:14%">本机状态</th><th style="width:30%">实际路径 / 版本</th><th>在流程中的用途</th></tr></thead>
+        <tbody>
+          <tr><td><b>Anaconda</b></td><td><span class="pill ok">已装 · 已验证</span></td><td><code>D:\anaconda\python.exe</code><br>Python 3.13.9（base 环境）<br>pandas 2.3.3 / numpy 2.3.5 / statsmodels 0.14.5 / scipy 1.16.3 / matplotlib 3.10.6 / openpyxl 3.1.5</td><td><b>直接用它跑全部脚本</b>，已实测 <code class="inl">run_all.py</code> 33.3 秒、62/62 校验通过。桌面有「Anaconda Prompt」快捷方式。</td></tr>
+          <tr><td>VS Code</td><td><span class="pill ok">已装</span></td><td><code>D:\Microsoft VS Code\Code.exe</code></td><td>辅助查看/检索本地文件、必要时粘贴对照；解释器选 <code class="inl">D:\anaconda\python.exe</code>（仅供跑脚本用）。<b>正文改动统一在 Overleaf 完成</b>（S5）。</td></tr>
+          <tr><td>Git</td><td><span class="pill ok">已装</span></td><td><code>C:\Program Files\Git\cmd\git.exe</code>（2.55.0）</td><td>S11 命令行提交 / 脱敏检查；即使 GitHub Desktop 还没装完也能用。</td></tr>
+          <tr><td><b>GitHub Desktop</b></td><td><span class="pill wa">正在下载</span></td><td>尚未安装（Downloads/Temp 中未见安装包）</td><td>装好后走图形化推送（S11 路线 A）；下载未完成先走 Git CLI 路线 B，不耽误进度。</td></tr>
+          <tr><td>Trae CN</td><td><span class="pill ok">已装</span></td><td><code>C:\Users\niuac\AppData\Local\Programs\Trae CN</code></td><td>可选代码辅助；若产生费用，留存发票/账单用于 <code class="inl">docs/成本对比报告.md</code>。</td></tr>
+          <tr><td>Zotero</td><td><span class="pill ok">已装</span></td><td><code>C:\Program Files\Zotero</code></td><td>S9 管理 39 条参考文献、导出 BibTeX 对照。</td></tr>
+          <tr><td>WPS / Microsoft Office</td><td><span class="pill ok">已装</span></td><td><code>C:\Program Files (x86)\Kingsoft</code> / <code>C:\Program Files\Microsoft Office</code></td><td>打开 <code class="inl">data/*.xlsx</code>、核对 <code class="inl">data/tables/*.csv</code>。</td></tr>
+          <tr><td>百度网盘 / 夸克网盘</td><td><span class="pill ok">已装</span></td><td>桌面快捷方式</td><td>S11 内部完整包提交通道（百度网盘链接写入 README）。</td></tr>
+          <tr><td>Overleaf</td><td><span class="pill bl">网页免装</span></td><td>overleaf.com</td><td><b>S5 改稿主战场 + S6 终版排版</b>：左码右 PDF 实时预览，Compiler 选 XeLaTeX；新版界面编译器在左下角齿轮或 File → Settings；定稿后 Download Source/PDF 同步本地。</td></tr>
+          <tr><td>Edge 浏览器</td><td><span class="pill ok">已装</span></td><td>系统自带</td><td>打开 <code class="inl">paper/paper_print.html</code> → 打印 → 另存为 PDF（备选编译路线）。</td></tr>
+          <tr><td>TeX Live / MiKTeX</td><td><span class="pill dg">未检出</span></td><td>未找到 <code class="inl">xelatex</code></td><td>本机<b>不要</b>尝试 <code class="inl">xelatex main.tex</code>；直接用 Overleaf 或打印版 HTML。</td></tr>
+          <tr><td>7-Zip</td><td><span class="pill dg">未装</span></td><td>—</td><td>用 Windows 自带 <code class="inl">Compress-Archive</code> 或资源管理器「压缩为 ZIP 」代替。</td></tr>
+          <tr><td><code>pdfplumber</code></td><td><span class="pill wa">未装 · 可选</span></td><td>仅在 S4 抽知网 PDF 文本时需要</td><td>需要时执行 <code class="inl">&amp; "D:\anaconda\Scripts\pip.exe" install pdfplumber -i https://pypi.tuna.tsinghua.edu.cn/simple</code>；也可先把 PDF 转 <code class="inl">.txt</code> 再摄入。</td></tr>
+          <tr><td>Cherry Studio / Chatbox</td><td><span class="pill wa">可选</span></td><td>未检出</td><td>仅用于管理 DeepSeek / 智谱 key 做段落陪练，不装也能完成全部流程。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hint danger"><b>关键修正（与旧版指南相反）：</b>旧版要求新建 Python 3.12 的 <code class="inl">rucod</code> 环境并 <code class="inl">pip install -r code/requirements.txt</code>。<b>本机不要这样做</b>：<code class="inl">D:\anaconda</code> 的 base 环境虽是 3.13.9 + 较新版本的包，但已实测完整跑通且 62 项金标准全过；强行按 <code class="inl">requirements.txt</code> 降级 pandas/numpy 反而可能破坏 Anaconda 与其他课程作业。现有机器中另装了 Python 3.12.0 / 3.13.0 / 3.14.0，其中多数缺 <code class="inl">statsmodels</code>，<b>一律不要选它们</b>。</div>
+  </section>
+
+  <!-- ============ 02 ============ -->
+  <section id="s2">
+    <h2><span class="no">02</span>网站清单：什么时候打开</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:24%">网站</th><th style="width:28%">地址</th><th>用途与使用时机</th></tr></thead>
+        <tbody>
+          <tr><td><b>腾讯朱雀 AI 检测</b></td><td>matrix.tencent.com/ai-detect/</td><td>S7 主检测工具；<b>每次结果截图存 <code class="inl">docs/检测报告/</code></b>，目标 AI 率 &lt;15%、人工率（绿色）&gt;85%。</td></tr>
+          <tr><td>Overleaf</td><td>overleaf.com</td><td>S2 编译骨架、<b>S5 直接改稿（左码右 PDF）、S6 同步本地与终版排版</b>：Compiler 选 <b>XeLaTeX</b>。</td></tr>
+          <tr><td>GitHub</td><td>github.com</td><td>S11 外部提交：先建 <b>Private</b>，脱敏确认后再决定是否 Public。</td></tr>
+          <tr><td>百度网盘</td><td>pan.baidu.com</td><td>S11 内部完整包提交（含受限原始数据），生成链接/提取码写入 README。</td></tr>
+          <tr><td>中国知网</td><td>cnki.net</td><td>S4 下载 2023 年前中文顶刊语料；S9 核对 39 条参考文献中的中文条目并下载原文 PDF。</td></tr>
+          <tr><td>Google Scholar / 期刊官网 / RePEc</td><td>scholar.google.com · ideas.repec.org</td><td>S9 核对英文文献卷期页码、下载合法原文 PDF。</td></tr>
+          <tr><td>World Bank Data</td><td>data.worldbank.org</td><td>核对 GDP 平减指数口径 <code class="inl">NY.GDP.DEFL.KD.ZG</code>（<code class="inl">deflator_wb_chn.csv</code> 来源）。</td></tr>
+          <tr><td>DeepSeek / 智谱开放平台</td><td>platform.deepseek.com · open.bigmodel.cn</td><td>仅 S5/S7 段落陪练可选；<b>本交付包代码不读取 <code class="inl">.env</code></b>。</td></tr>
+          <tr><td>学校图书馆 AIGC 检测 / GPTZero</td><td>校内门户 · gptzero.me</td><td>若学校指定系统，以其为终检依据，与朱雀截图一并存档。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hint"><b>密钥纪律：</b>API key 只写在 <code class="inl">PKG\.env</code>（已在 <code class="inl">.gitignore</code> 中）。不贴聊天/群聊、不截图、不写进论文或 prompt 示例；S11 提交前用 <code class="inl">grep</code> 再扫一遍。</div>
+  </section>
+
+  <!-- ============ 03 ============ -->
+  <section id="s3">
+    <h2><span class="no">03</span>运行环境与一键复现（本机已验证）</h2>
+    <h3>3.1 推荐执行方式：PowerShell 或 Anaconda Prompt</h3>
+    <div class="codewrap"><button class="copy" type="button">复制</button><pre><code><span class="c"># ---- 方式 A：PowerShell（推荐，可直接点本页“复制”）----</span>
+Set-Location "C:\Users\niuac\Desktop\论文交付包_新论题"
+&amp; "D:\anaconda\python.exe" code\run_all.py
+
+<span class="c"># ---- 方式 B：Anaconda Prompt（cmd 语法）----</span>
+cd /d "C:\Users\niuac\Desktop\论文交付包_新论题"
+"D:\anaconda\python.exe" code\run_all.py</code></pre></div>
+    <div class="hint ok"><b>本机实测结果（2026-12-26）：</b>01→10 全部完成，总用时 <b>33.3 秒</b>；金标准校验输出「数值检查 62 项，通过 62 项，失败 0 项；必需文件 13 个，缺失 0 个。结果：全部通过 ✓」。</div>
+
+    <h3>3.2 环境自检命令</h3>
+    <div class="codewrap"><button class="copy" type="button">复制</button><pre><code>&amp; "D:\anaconda\python.exe" -c "import sys,pandas,numpy,statsmodels,scipy,matplotlib,openpyxl;print(sys.version.split()[0],pandas.__version__,numpy.__version__,statsmodels.__version__)"</code></pre></div>
+    <p>预期输出：<code class="inl">3.13.9 2.3.3 2.3.5 0.14.5</code>。若提示 <code class="inl">ModuleNotFoundError</code>，说明选错了 Python，请显式使用 <code class="inl">D:\anaconda\python.exe</code>。</p>
+
+    <h3>3.3 可选：配置 <code class="inl">.env</code>（仅供 AI 改写陪练）</h3>
+    <div class="codewrap"><button class="copy" type="button">复制</button><pre><code>Set-Location "C:\Users\niuac\Desktop\论文交付包_新论题"
+Copy-Item .env.example .env
+notepad .env</code></pre></div>
+    <p>不填 key 也能完成全部复现、编译与润色；<code class="inl">.env</code> 已被 <code class="inl">.gitignore</code> 忽略，打包/推送前务必删除或确认未入库。</p>
+
+    <h3>3.4 目录结构（<code class="inl">PKG</code> = <code class="inl">C:\Users\niuac\Desktop\论文交付包_新论题</code>）</h3>
+    <div class="codewrap"><button class="copy" type="button">复制</button><pre><code>论文交付包_新论题/
+├── README.md                    总览、金标准、提交记录（提交前填）
+├── .env.example / .gitignore    ← 注意：S11 前需取消注释 .gitignore 中的受限数据行
+├── data/
+│   ├── raw/                     RUCioD_1981-2023_V2.0.xlsx（受限，禁止上 GitHub）、deflator_wb_chn.csv
+│   ├── derived/                 中间产物（IO 面板、Z 长表、暴露面板等）
+│   ├── tables/                  17 张论文表底稿（csv，utf-8-sig）
+│   ├── RUCioD_最终需求暴露与产业增长_整理数据集.xlsx（19 个工作表）
+│   └── 变量定义表.csv、样本筛选漏斗表.csv、数据说明与授权.md
+├── code/
+│   ├── config.py                路径/常数/日志（SEED=20240101、N_SVAR_DRAWS=2000）
+│   ├── 01_parse_io.py … 10_export_data.py
+│   ├── iv_utils.py / panel_builder.py
+│   ├── run_all.py / verify_results.py / golden_results.json / requirements.txt
+│   └── output/{tables,figures,logs,svar_draws.npz}
+├── paper/
+│   ├── main.tex                 ctexart + XeLaTeX，摘要 299 字，39 条参考文献
+│   ├── paper_print.html         自包含打印版（本机无 TeX 时的主用 PDF 路线）
+│   ├── figures/                 图 1–4
+│   ├── references/              参考文献清单.csv + 核心论文原文/（8 篇）+ 政策原文/（3 份）＋清单.md
+│   └── 编译说明.md
+├── docs/
+│   ├── 人工润色指导说明.html / .md  ← 用本优化版覆盖
+│   ├── 设计说明_加分项.md、不一致原因分析.md、成本对比报告.md
+│   ├── 检测报告/（待建）、费用凭证/（待建）
+└── dict_bank/                   BM25 句式词典银行（47 条种子 + 语料摄入）</code></pre></div>
+
+    <h3>3.5 VS Code 设置</h3>
+    <ul>
+      <li>打开 <code class="inl">PKG</code> 文件夹；右下角选择解释器 <code class="inl">D:\anaconda\python.exe</code>（不要选 Python 3.12/3.14）。</li>
+      <li>建议扩展：Python、Jupyter、Markdown All in One、Chinese (Simplified) Language Pack；<b>LaTeX Workshop 可不装</b>（本机无 TeX）。</li>
+      <li><b>不要直接改</b> <code class="inl">code/output/</code> 与 <code class="inl">data/tables/</code> 里的 CSV——它们是复现产物，会被 <code class="inl">run_all.py</code> 覆盖。</li>
+    </ul>
+    <div class="hint warn"><b>PowerShell 中文管道提示：</b>Windows PowerShell 5.1 把含中文的 here-string 通过管道传给 Python 时，默认按 ANSI 编码，中文字符串可能失效。解决：在脚本前加 <code class="inl">$OutputEncoding = [System.Text.UTF8Encoding]::new()</code>，或像本指南第 04 节的核对脚本那样避免在代码里写中文字面量。</div>
+  </section>
+
+  <!-- ============ 04 ============ -->
+  <section id="s4">
+    <h2><span class="no">04</span>函数与命令速查（全部已适配 PowerShell）</h2>
+    <h3>4.1 一键复现与校验</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:44%">命令（在 PKG 下执行）</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>&amp; "D:\anaconda\python.exe" code\run_all.py</code></td><td>顺序执行 01→10，自动调用金标准校验（约 33 秒）</td></tr>
+          <tr><td><code>&amp; "D:\anaconda\python.exe" code\run_all.py --from 4</code></td><td>从第 4 步开始（前序产物已存在时省时）</td></tr>
+          <tr><td><code>&amp; "D:\anaconda\python.exe" code\run_all.py --no-verify</code></td><td>只复现不校验</td></tr>
+          <tr><td><code>&amp; "D:\anaconda\python.exe" code\verify_results.py</code></td><td>62 项数值 + 13 个必需文件对照 <code class="inl">golden_results.json</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2 关键数字核对脚本（修正旧版 bash heredoc 错误）</h3>
+    <p>旧指南写的 <code class="inl">python - &lt;&lt;'PY'</code> 是 Linux/bash 语法，在 PowerShell 与 Anaconda Prompt 中都会报错。请用下面的 PowerShell here-string 版本：</p>
+    <div class="codewrap"><button class="copy" type="button">复制</button><pre><code>Set-Location "C:\Users\niuac\Desktop\论文交付包_新论题"
+$OutputEncoding = [System.Text.UTF8Encoding]::new()
+@'
+import pandas as pd
+t = lambda f: pd.read_csv(f"data/tables/{f}", encoding="utf-8-sig")
+print("BASELINE IV:\n", t("table4_baseline_iv.csv")[["spec","coef","se","t","fs_F","n"]].round(3).to_string(index=False))
+print("\nDID:\n", t("table5_did.csv")[["spec","Epost","E_se","Cpost","n"]].round(3).to_string(index=False))
+print("\nROBUSTNESS:\n", t("table6_robustness.csv")[["spec","coef","se","t","n"]].round(3).to_string(index=False))
+print("\nFEVD:\n", t("table7_fevd.csv").query("variable.str.startswith('GDP')").round(1).to_string(index=False))
+'@ | &amp; "D:\anaconda\python.exe" -</code></pre></div>
+
+    <h3>4.3 摘要字数统计脚本（修正旧版正则转义错误）</h3>
+    <div class="codewrap"><button class="copy" type="button">复制</button><pre><code>Set-Location "C:\Users\niuac\Desktop\论文交付包_新论题"
+$OutputEncoding = [System.Text.UTF8Encoding]::new()
+@'
+import re, io
+s = io.open('paper/main.tex', encoding='utf-8').read()
+m = re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', s, re.S)
+t = re.sub(r'\\noindent|\s', '', m.group(1)).replace('$','').replace(r'\%','%')
+print('abstract_chars:', len(t))
+'@ | &amp; "D:\anaconda\python.exe" -</code></pre></div>
+    <p>当前应输出 <code class="inl">abstract_chars: 265</code>（含标点，≤300）。</p>
+
+    <h3>4.4 计量核心函数</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:38%">函数</th><th style="width:22%">文件</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>ols_fe(df, y, xs, controls, cluster="sector")</code></td><td><code>iv_utils.py</code></td><td>双向固定效应（部门+年份）OLS，按部门聚类</td></tr>
+          <tr><td><code>first_stage(df, endog, instr, controls, cluster="sector")</code></td><td><code>iv_utils.py</code></td><td>Bartik 第一阶段，给出 π / se / t / F</td></tr>
+          <tr><td><code>iv2sls_fe(df, y, endog, instr, controls, cluster="sector")</code></td><td><code>iv_utils.py</code></td><td>2SLS，GMM 夹心式聚类方差 + 小样本调整</td></tr>
+          <tr><td><code>build_analysis_panel()</code></td><td><code>panel_builder.py</code></td><td>合并暴露、网络指标、国家冲击；生成滞后项、交互项、基期暴露、<code>Epre/Cpre</code>、<code>Post2008</code></td></tr>
+          <tr><td><code>main()</code>（08）</td><td><code>08_svar.py</code></td><td>四变量贝叶斯 SVAR：VAR(2)+常数，2000 draws，seed 20240101，Cholesky 识别</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.5 词典银行命令</h3>
+    <div class="codewrap"><button class="copy" type="button">复制</button><pre><code>Set-Location "C:\Users\niuac\Desktop\论文交付包_新论题\dict_bank"
+&amp; "D:\anaconda\python.exe" query_cli.py "出口 增加值 投入产出 测度" --topk 5
+&amp; "D:\anaconda\python.exe" query_cli.py "稳健性 剔除 危机" --section 稳健
+&amp; "D:\anaconda\python.exe" ingest_corpus.py --dir corpus\ --journal 经济研究 --year 2022 --out corpus_lexicon.jsonl</code></pre></div>
+    <p><code class="inl">ingest_corpus.py</code> 参数以 <code class="inl">--dir</code>、<code class="inl">--year</code>（必须 ≤2023）为必需，另可选 <code class="inl">--journal</code>、<code class="inl">--author</code>、<code class="inl">--out</code>；<code class="inl">query_cli.py</code> 支持 <code class="inl">--topk</code> 与 <code class="inl">--section</code>（引言/文献/理论/数据/变量/方法/结果/稳健/结论/过渡/批判/强调/展望）。</p>
+  </section>
+
+  <!-- ============ 05 ============ -->
+  <section id="s5">
+    <h2><span class="no">05</span>十二步润色流程（S0–S11 · 赶时间精简版）</h2>
+    <p class="lead">每一步给出「做什么 → 命令 → 验收」。流程已按实际顺序重排：<b>S4 词典银行 → S5 Overleaf 直接改稿 → S6 同步本地与终版排版</b>；勾选框状态保存在本机浏览器中，原有进度完整保留。</p>
+
+    <!-- S0 -->
+    <div class="step" id="step0">
+      <h3>S0　解压包 + 环境自检<span class="time">约 15 分钟</span></h3>
+      <div class="task"><input type="checkbox" data-k="s0-1"><span>按 00 节命令解压 zip 到桌面，并把本指南复制到 <code class="inl">PKG\docs\人工润色指导说明.html</code></span></div>
+      <div class="task"><input type="checkbox" data-k="s0-2"><span>用 <code class="inl">D:\anaconda\python.exe</code> 执行 3.2 自检，确认 6 个包可导入</span></div>
+      <div class="task"><input type="checkbox" data-k="s0-3"><span>用 VS Code 打开 <code class="inl">PKG</code>，右下角解释器选 <code class="inl">D:\anaconda\python.exe</code></span></div>
+      <div class="accept"><b>验收</b>：中文文件名无乱码；<code class="inl">3.13.9 2.3.3 2.3.5 0.14.5</code> 正常打印；未安装/未切换 Python 3.12、3.14。</div>
+    </div>
+
+    <!-- S1 -->
+    <div class="step" id="step1">
+      <h3>S1　一键复现 + 金标准校验<span class="time">约 1 分钟</span></h3>
+      <div class="task"><input type="checkbox" data-k="s1-1"><span>在 <code class="inl">PKG</code> 下执行 <code class="inl">&amp; "D:\anaconda\python.exe" code\run_all.py</code></span></div>
+      <div class="task"><input type="checkbox" data-k="s1-2"><span>确认输出「全部 10 步完成」「数值检查 62 项，通过 62 项」「结果：全部通过 ✓」，截图存 <code class="inl">docs/检测报告/复现截图.png</code></span></div>
+      <div class="accept"><b>验收</b>：退出码 0；若失败先看 <code class="inl">code/output/logs/</code> 对应日志，多数是工作目录不对或选错 Python。</div>
+    </div>
+
+    <!-- S2 -->
+    <div class="step" id="step2">
+      <h3>S2　编译论文骨架<span class="time">约 20 分钟</span></h3>
+      <div class="task"><input type="checkbox" data-k="s2-1"><span><b>路线 A（推荐）</b>：把 <code class="inl">paper/</code> 压成 zip（含 <code class="inl">figures/</code>）→ Overleaf → New Project → Upload Project → <b>左下角齿轮（或 File → Settings）→ Compiler → XeLaTeX</b> → Recompile → File → Download → PDF</span></div>
+      <div class="task"><input type="checkbox" data-k="s2-2"><span><b>路线 B（本机无 TeX 时用）</b>：Edge 打开 <code class="inl">paper/paper_print.html</code> → 打印 → 目标选「另存为 PDF」→ A4、默认边距。保持 <code class="inl">paper_print.html</code> 与 <code class="inl">paper/figures/</code> 相对位置不变</span></div>
+      <div class="hint warn">本机未安装 TeX Live / MiKTeX，<b>不要</b>执行 <code class="inl">xelatex main.tex</code>；也不要把 <code class="inl">paper_print.html</code> 单独拷走导致图片丢失。</div>
+      <div class="accept"><b>验收</b>：PDF 中 9 张表、4 张图、39 条参考文献齐全，无 <code class="inl">??</code> 引用，中文无方框乱码；摘要 299 字。</div>
+    </div>
+
+    <!-- S3 -->
+    <div class="step" id="step3">
+      <h3>S3　数字核对与口径锁定<span class="time">约 30 分钟 · 先于任何文字修改</span></h3>
+      <div class="task"><input type="checkbox" data-k="s3-1"><span>执行 4.2 的 PowerShell 数字核对脚本，并与下表逐项比对</span></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:26%">论文位置</th><th>应等于（来自 CSV / 金标准）</th></tr></thead>
+          <tbody>
+            <tr><td>样本</td><td>37 部门 × 2000—2023，<b>N = 888</b>（SVAR：1982—2023，T = 42）</td></tr>
+            <tr><td>基准 OLS</td><td><b>1.487</b>（SE 0.416，t 3.57）</td></tr>
+            <tr><td>基准 Bartik-IV 2SLS</td><td><b>1.314</b>（SE 0.455，t 2.89），第一阶段 π = 1.116，<b>F = 196.6</b></td></tr>
+            <tr><td>经济显著性</td><td>1.314 × 0.128 × 0.113 ≈ <b>0.0191</b>（约 1.9 个百分点，占样本均值 10.0% 的 19%）</td></tr>
+            <tr><td>直接出口依赖 2SLS</td><td><b>0.893</b>（SE 0.357，t 2.50，F 344.2）；AR(1) 冲击 <b>1.344</b></td></tr>
+            <tr><td>稳健性（CSV 10 组含基准 / 表 6 列 8 组）</td><td>系数区间 <b>0.756–1.776</b>：基准 1.314 / 直接 0.893 / 基期1981 1.776 / 基期2000—2004 1.430 / AR(1) 1.344 / MA5 0.756 / 剔2008—09 1.552 / 剔2020—22 1.253 / 2000—2019 1.236 / 间接暴露 1.121；其中 MA5 与间接暴露 2 组在正文与附录 B 报告，详见 <code class="inl">docs/不一致原因分析.md</code> A 节</td></tr>
+            <tr><td>2008 再平衡 DID</td><td>Epost <b>−0.264</b>（SE 0.110，t −2.39）；Cpost <b>0.124</b>（SE 0.063，t 1.98）；6 个规格 Epost 在 −0.199 至 −0.318</td></tr>
+            <tr><td>事件研究 / 长差分</td><td>2005 年 E_coef 0.618（t 1.43），剔除后 Epost −0.179；加前期增长后 Epre <b>−0.099</b>（SE 0.046，t −2.15），gpre −1.117</td></tr>
+            <tr><td>贝叶斯 SVAR FEVD（GDP，h=8）</td><td>出口 <b>29.3%</b> [18.3, 41.3]、消费 <b>60.3%</b> [48.9, 70.7]、投资 7.0%、自身 2.8%；seed 20240101，2000 draws</td></tr>
+            <tr><td>特征事实</td><td>平均 sE：0.081（1981）/ 0.184（2000）/ 0.304（2007）/ 0.208（2023）；2007 年网络口径 0.304 vs 直接口径 0.121</td></tr>
+            <tr><td>摘要 / 表图编号</td><td>299 字（≤300）；表 1–9、图 1–4 与正文引用一一对应</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hint danger"><b>三条口径红线（改稿时不得写错）：</b>① 暴露为「毛最终需求」归属口径，<b>不要写成「国内增加值出口」</b>；② FEVD 是 Cholesky 递归识别下四个冲击对每个变量预测误差方差的占比（每行合计 100%），<b>不是「三个冲击之间归一化」</b>；③ 事件研究以 2007 年为基期并同时控制 <code class="inl">Cpre×年度交互</code>，这两个设定不要改。</div>
+      <div class="accept"><b>验收</b>：以上数字与 <code class="inl">data/tables/*.csv</code> 一致；<code class="inl">verify_results.py</code> 仍全过；差异记入 <code class="inl">docs/不一致原因分析.md</code>。</div>
+    </div>
+
+    <!-- S4：赶时间 streamlined —— 词典银行先做，直接服务后续改稿 -->
+    <div class="step" id="step4">
+      <h3>S4　先把词典银行备好（语料 + 检索）<span class="time">约 30–45 分钟 · 先行，不写批注</span></h3>
+      <p>赶时间版<b>取消「逐段写 % 批注、列 12 个必改段」</b>：词典银行先一次性备好，S5 在 Overleaf 改稿时直接翻速查表，边改边查即可。</p>
+      <div class="task"><input type="checkbox" data-k="s4-1"><span>知网下载 2023 年前《经济研究》《管理世界》《中国工业经济》《统计研究》等与「投入产出 / 出口增加值 / 全球价值链 / 贸易冲击」相关 PDF 8–12 篇，放入 <code class="inl">PKG\dict_bank\corpus\</code></span></div>
+      <div class="task"><input type="checkbox" data-k="s4-2"><span>若 PDF 抽不出文本，安装解析库或先转 txt</span></div>
+      <div class="codewrap"><button class="copy" type="button">复制</button><pre><code>&amp; "D:\anaconda\Scripts\pip.exe" install pdfplumber -i https://pypi.tuna.tsinghua.edu.cn/simple
+Set-Location "C:\Users\niuac\Desktop\论文交付包_新论题\dict_bank"
+&amp; "D:\anaconda\python.exe" ingest_corpus.py --dir corpus\ --journal 经济研究 --year 2022 --out corpus_lexicon.jsonl</code></pre></div>
+      <div class="task"><input type="checkbox" data-k="s4-3"><span>一次性批量检索常用句式（引言 / 文献 / 方法 / 结果 / 稳健 / 结论各跑 1 条），把结果存成 <code class="inl">dict_bank\常用句式速查.txt</code>，S5 在 Overleaf 改稿时直接翻</span></div>
+      <div class="codewrap"><button class="copy" type="button">复制</button><pre><code>Set-Location "C:\Users\niuac\Desktop\论文交付包_新论题\dict_bank"
+&amp; "D:\anaconda\python.exe" query_cli.py "出口 增加值 投入产出 测度" --topk 8
+&amp; "D:\anaconda\python.exe" query_cli.py "稳健性 剔除 危机" --section 稳健 --topk 8
+&amp; "D:\anaconda\python.exe" query_cli.py "机制 传导 需求结构" --section 理论 --topk 8
+&amp; "D:\anaconda\python.exe" query_cli.py "结论 政策 局限" --section 结论 --topk 8</code></pre></div>
+      <div class="task"><input type="checkbox" data-k="s4-4"><span>核对语料条数与年份（全部 ≤2023，每条含 source）</span></div>
+      <div class="hint warn"><code class="inl">year&gt;2023</code> 会被脚本拒绝（课程硬要求）；扫描版 PDF 先 OCR 或转 <code class="inl">.txt</code>；<code class="inl">seed_lexicon.jsonl</code>（47 条种子）保留原样，实际仿写以 <code class="inl">corpus_lexicon.jsonl</code> 为准。实在来不及收语料，可先用种子库完成 S5 改稿，但课程验收要求最终 <code class="inl">corpus_lexicon.jsonl</code> ≥150 条。</div>
+      <div class="accept"><b>验收</b>：<code class="inl">corpus_lexicon.jsonl</code> ≥ 150 条、每条含 source 且 year ≤ 2023；<code class="inl">常用句式速查.txt</code> 已生成，可直接支撑 S5。</div>
+    </div>
+
+    <!-- S5：Overleaf 左码右 PDF 直接改稿 -->
+    <div class="step" id="step5">
+      <h3>S5　在 Overleaf 左码右 PDF 界面直接人工改稿（核心）<span class="time">约 2–2.5 小时</span></h3>
+      <p><b>操作位置：Overleaf 已打开的 <code class="inl">paper_overleaf</code> 项目</b>——左栏 <code class="inl">main.tex</code> 直接改字，右栏 PDF 开着 Auto Compile 实时看排版；不写批注、不另建草稿、不再去 VS Code 改本地 <code class="inl">main.tex</code>。</p>
+      <div class="task"><input type="checkbox" data-k="s5-1"><span>按「摘要 → 引言（首/二段与贡献）→ 文献综述 → 数据处理与识别 → 结果解释 → 结论与政策」顺序，直接改 Overleaf 里的 <code class="inl">main.tex</code>；数字密集段只调语序，文献综述与结论段放手重写</span></div>
+      <div class="task"><input type="checkbox" data-k="s5-2"><span>每段做法：读右栏 PDF → 对照第 06 节七条法则与 S4 速查句式<b>自己敲</b> → 把数字、公式、<code class="inl">\ref{}</code>、<code class="inl">\cite{}</code> 原样搬回 → 看右栏确认排版、无新增未经证实的因果表述、字数相当</span></div>
+      <div class="hint"><b>三条底线：</b>① S3 清单里的数字一个都不能动（1.487 / 1.314 / 0.893 / −0.264 / 29.3% / 60.3% …）；② 三条口径红线照旧（毛最终需求口径、Cholesky FEVD 每行合计 100%、事件研究基期 2007 + Cpre×年度交互）；③ 中文之间要留空时用 <code class="inl">\quad</code> 或 <code class="inl">\ </code>，直接按空格会被 ctex 吞掉（署名同理）。<b>版本纪律：</b>从现在起只以 Overleaf 为准，本地 <code class="inl">paper\main.tex</code> 等 S6 统一同步。</div>
+      <h4>改写示范 1 · 引言首段</h4>
+      <div class="quote"><b>原（模板化的）</b>：随着中国经济的持续发展，需求结构在过去四十余年经历了深刻调整，各类最终需求的占比发生了显著变化。本文围绕这一问题展开研究……</div>
+      <div class="quote"><b>改（人工）</b>：从1981年到2023年，中国最终需求结构走了一个「先向外、再回摆」的圆弧：1981年消费占最终使用61.9%、出口仅7.4%；加入WTO后出口占比一路升至2007年的28.5%，消费压缩到39.9%；2008年之后再平衡，到2023年消费回到48.4%、出口落到16.3%。</div>
+      <h4>改写示范 2 · SVAR 结果段</h4>
+      <div class="quote"><b>原（AI 味）</b>：从方差分解结果来看，消费冲击是经济周期波动的主要来源，出口冲击也发挥了重要作用。这一发现表明，需求结构在冲击传导中具有不可忽视的地位，为理解中国经济增长提供了新的视角。</div>
+      <div class="quote"><b>改（人味）</b>：GDP 增长的预测误差方差里，消费冲击占 60.3%，出口冲击占 29.3%——出口不到前者一半，却并非可以略去：它对应的是 2007 年 28.5% 的出口占比与 0.304 的平均出口内容暴露。需要打折扣的是，这里采用 Cholesky 递归识别，四个冲击的份额合计为 100%，换一种识别顺序，29.3% 会变。</div>
+      <div class="accept"><b>验收</b>：重点段落本人输入、结果解释段重写 ≥80%；抽查任意一段能口头复述论证功能；数字与 S3 完全一致。<b>可选</b>：在 <code class="inl">docs/人工润色记录.md</code> 记一行「段落｜前后字数｜句式 id｜朱雀分数变化」，赶时间可跳过。</div>
+    </div>
+
+    <!-- S6：Overleaf 定稿后同步本地与最终排版 -->
+    <div class="step" id="step6">
+      <h3>S6　定稿调格式 + 同步本地源码与 PDF<span class="time">约 20 分钟</span></h3>
+      <p>在 Overleaf 完成全部文字改动后，统一做排版检查，并把<b>源码与 PDF 下载回本地覆盖</b>，保证交付包与云端只有一份版本。</p>
+      <div class="task"><input type="checkbox" data-k="s6-1"><span>确认 <b>Compiler = XeLaTeX</b>（新版界面：左下角齿轮 ⚙ 或 File → Settings → Compiler），调格式：作者署名（中文间用 <code class="inl">\quad</code> 或 <code class="inl">\ </code>）、三线表与列头单位、图 1–4 位置、39 条参考文献；点 <b>Recompile</b></span></div>
+      <div class="task"><input type="checkbox" data-k="s6-2"><span>点 Recompile 右侧纸张图标 <b>Logs and output files</b> 确认 <b>Errors = 0</b>（<code class="inl">Overfull \hbox</code> 只是 Warning）；全文无 <code class="inl">??</code>、中文无方框</span></div>
+      <div class="task"><input type="checkbox" data-k="s6-3"><span><b>File → Download → PDF</b> 重命名为 <code class="inl">main.pdf</code> 覆盖 <code class="inl">PKG\paper\main.pdf</code>；<b>File → Download → Source</b> 下载源码 zip，解压取 <code class="inl">main.tex</code> 覆盖 <code class="inl">PKG\paper\main.tex</code>（同步后重压 <code class="inl">paper_overleaf.zip</code>）</span></div>
+      <div class="hint warn">Overleaf <b>新版编辑器已取消左上角 Menu</b>：编译器在左下角齿轮或 File → Settings；File tree 旁三条递减横杆是 Sort 排序，不是菜单。中文 <code class="inl">ctexart</code> 用 pdfLaTeX 会报 <code class="inl">fandol</code> 字体错误，必须 XeLaTeX。<b>不要再反向上传本地 main.tex 覆盖 Overleaf</b>，否则刚改的稿会被旧版冲掉。</div>
+      <div class="accept"><b>验收</b>：PDF 9 表 4 图 39 条文献齐全、Errors 0；<code class="inl">paper\main.pdf</code> 与 <code class="inl">paper\main.tex</code> 均为 Overleaf 定稿版，供 S7 朱雀检测与最终提交。</div>
+    </div>
+
+    <!-- S7 -->
+    <div class="step" id="step7">
+      <h3>S7　朱雀检测循环<span class="time">每轮约 45 分钟，2–3 轮</span></h3>
+      <div class="task"><input type="checkbox" data-k="s7-1"><span>导出最新 PDF（Overleaf 或 <code class="inl">paper_print.html</code>）</span></div>
+      <div class="task"><input type="checkbox" data-k="s7-2"><span>打开 <code class="inl">matrix.tencent.com/ai-detect/</code>，按「摘要+引言」「文献+数据」「方法+基准/再平衡」「稳健+SVAR+结论」分 4 段送检（一次贴太长易截断，分段更好定位）</span></div>
+      <div class="task"><input type="checkbox" data-k="s7-3"><span>每次结果截图存 <code class="inl">docs/检测报告/朱雀_YYYYMMDD_第N轮_段落.png</code>，记录 AI 率与人工率（绿色）</span></div>
+      <div class="task"><input type="checkbox" data-k="s7-4"><span>若 AI 率 &gt;15% 或人工率 ≤85%：只改标红/高风险段（排比、四字总结、「综上所述/值得注意的是」、句长雷同、无具体数字），按第 06 节逐句改后复检；连续 2 轮降不下来就改成「数据描述 + 你的判断」两句结构</span></div>
+      <div class="task"><input type="checkbox" data-k="s7-5"><span>若学校指定知网 AIGC 等其他系统，以学校系统为终检依据，两份报告都存档</span></div>
+      <div class="hint warn">检测平台结果不可直接比较；降 AI 率的根本办法是让每句话都有具体所指（数字、口径、文献、反例），而不是换同义词。</div>
+      <div class="accept"><b>验收</b>：<code class="inl">docs/检测报告/</code> ≥ 2 轮截图；终检 AI 率 &lt;15%、人工率（绿色）&gt;85%；标红段全部重写并复检。</div>
+    </div>
+
+    <!-- S8 -->
+    <div class="step" id="step8">
+      <h3>S8　摘要与关键词终稿<span class="time">约 20 分钟</span></h3>
+      <p>摘要四要素各一两句：数据与问题 → 方法 → 核心数字（1.314 / 1.9 个百分点 / −0.264 / 29.3% 与 60.3%）→ 含义与边界。</p>
+      <div class="task"><input type="checkbox" data-k="s8-1"><span>改定 <code class="inl">main.tex</code> 的 <code class="inl">\begin{abstract}…\end{abstract}</code>，删掉「本文认为」「具有重要意义」类空话</span></div>
+      <div class="task"><input type="checkbox" data-k="s8-2"><span>用 4.3 的 PowerShell 脚本数字数（含标点）</span></div>
+      <div class="task"><input type="checkbox" data-k="s8-3"><span>关键词 4–6 个：<b>出口内容暴露；生产网络；Bartik工具变量；需求再平衡；贝叶斯SVAR</b>；JEL：<b>F14；F43；C67；C51</b></span></div>
+      <div class="accept"><b>验收</b>：<code class="inl">abstract_chars ≤ 300</code>（当前 299）；含 ≥2 个与表一致的数字；关键词与标题呼应。</div>
+    </div>
+
+    <!-- S9 -->
+    <div class="step" id="step9">
+      <h3>S9　表、图、注与 39 条参考文献终检<span class="time">约 60 分钟</span></h3>
+      <div class="task"><input type="checkbox" data-k="s9-1"><span>表 1–9：三线表（booktabs）、列头与单位（% / 个百分点）、部门聚类层级、显著性标注、「1.9 个百分点」口径齐全；数字与 <code class="inl">data/tables/*.csv</code> 逐格一致</span></div>
+      <div class="task"><input type="checkbox" data-k="s9-2"><span>图 1–4：坐标轴中文与单位、图注来源「作者根据 RUCioD 计算」；<code class="inl">paper/figures/</code> 与 <code class="inl">code/output/figures/</code> 一致</span></div>
+      <div class="task"><input type="checkbox" data-k="s9-3"><span><b>重点补原文：</b>打开 <code class="inl">paper/references/参考文献清单.csv</code>（39 条）。当前包内 <code class="inl">references/</code> 已附 <b>9 篇核心论文原文（含黄益平 2024）与 3 份政策原文</b>，详见 <code class="inl">核心论文与政策原文清单.md</code>；其余 34 条核对状态仍为「待核对题录/待下载原文」；逐条到知网 / Google Scholar / 期刊官网核对卷期页码并下载合法 PDF，改状态、填核对人与日期；<b>核对不到的条目不要保留</b></span></div>
+      <div class="task"><input type="checkbox" data-k="s9-4"><span>Zotero 建组「论文交付包_新论题」，导入 39 条并导出 BibTeX 对照；检查 PDF 中所有 <code class="inl">\cite{}</code> 有对应条目、无 <code class="inl">??</code></span></div>
+      <div class="hint warn"><b>版权红线：</b><code class="inl">paper/references/</code> 只放合法获取的原文 PDF（如公开 OA / 期刊官网 / 作者主页 / 校园网授权下载）；<code class="inl">data/raw/RUCioD_1981-2023_V2.0.xlsx</code> 属受限数据，<b>只能进百度网盘，禁止上 GitHub</b>。</div>
+      <div class="accept"><b>验收</b>：清单 39 行均有核对状态/核对人/日期；PDF 无引用错误；表图编号连续。</div>
+    </div>
+
+    <!-- S10 -->
+    <div class="step" id="step10">
+      <h3>S10　加分项材料填真实数据<span class="time">约 30 分钟</span></h3>
+      <div class="task"><input type="checkbox" data-k="s10-1"><span><code class="inl">docs/设计说明_加分项.md</code>：把「待填」换成实际模型、工具、耗时、失败次数（含本机 Anaconda D 盘环境、GitHub Desktop 下载等待等真实过程）</span></div>
+      <div class="task"><input type="checkbox" data-k="s10-2"><span><code class="inl">docs/不一致原因分析.md</code>：如实记录论文/代码/数据差异（哪怕是 0.001 的四舍五入），写清原因与处理</span></div>
+      <div class="task"><input type="checkbox" data-k="s10-3"><span><code class="inl">docs/成本对比报告.md</code>：填入真实 API 费用、Trae CN 订阅/发票（如有）、时间成本；<b>未使用就写「0（免费版 / 未使用）」而不是留空</b>；账单/订单截图存 <code class="inl">docs/费用凭证/</code></span></div>
+      <div class="accept"><b>验收</b>：三份文档及 <code class="inl">README.md</code>「提交记录」不再出现「待填」「XX」占位符。</div>
+    </div>
+
+    <!-- S11 -->
+    <div class="step" id="step11">
+      <h3>S11　脱敏 + 双通道打包提交（含 GitHub Desktop 路线）<span class="time">约 40 分钟</span></h3>
+      <div class="hint danger"><b>动手前第一件事 —— 修正 <code class="inl">.gitignore</code>：</b>新包 <code class="inl">.gitignore</code> 末尾把 <code class="inl"># data/raw/RUCioD_1981-2023_V2.0.xlsx</code> <b>注释掉了</b>！若不取消注释，受限原始数据会被提交进 GitHub，直接违反课程红线。请删掉行首 <code class="inl">#</code>，改为：<br><code>data/raw/RUCioD_1981-2023_V2.0.xlsx</code></div>
+
+      <h4>11.1 清理与脱敏扫描（PowerShell）</h4>
+      <div class="codewrap"><button class="copy" type="button">复制</button><pre><code>Set-Location "C:\Users\niuac\Desktop\论文交付包_新论题"
+<span class="c"># 清理临时文件</span>
+Get-ChildItem -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
+<span class="c"># 密钥扫描：只应匹配到 .env.example 的占位符</span>
+grep -rn "sk-\|api_key\|API_KEY\|password\|secret" --include="*.py" --include="*.md" --include="*.tex" --include="*.html" .
+<span class="c"># 确认受限数据与 .env 均被忽略（有输出才对）</span>
+git check-ignore .env data/raw/RUCioD_1981-2023_V2.0.xlsx</code></pre></div>
+      <p>若 <code class="inl">grep</code> 扫出真实 key：立刻去平台后台吊销并重新生成，再改 <code class="inl">.env</code>；截图里也不要有 key。</p>
+
+      <h4>11.2 内部网盘（完整版，含受限原始数据）</h4>
+      <div class="codewrap"><button class="copy" type="button">复制</button><pre><code><span class="c"># 本机未装 7-Zip，用 PowerShell 自带压缩；先确保 .env 不在目录内</span>
+Set-Location "C:\Users\niuac\Desktop"
+Compress-Archive -Path "论文交付包_新论题" -DestinationPath "论文交付包_新论题_提交.zip" -Force
+Get-FileHash "论文交付包_新论题_提交.zip" -Algorithm SHA256</code></pre></div>
+      <p>百度网盘上传 zip → 生成分享链接与提取码 → 把链接、提取码、SHA256 写入 <code class="inl">README.md</code>「提交记录」表。</p>
+
+      <h4>11.3 外部 GitHub 脱敏版 · 路线 A：GitHub Desktop（下载安装完成后）</h4>
+      <ol>
+        <li>下载安装并登录 GitHub Desktop → <b>File → Add local repository</b> → 选择 <code class="inl">C:\Users\niuac\Desktop\论文交付包_新论题</code>。</li>
+        <li>若提示「not a git repository」，点 <b>create a repository</b>；<b>不要</b>勾选添加 README / license（包内已有）。</li>
+        <li>在左侧 <b>Changes</b> 列表逐项核对：<b>必须没有</b> <code class="inl">.env</code>、<b>没有</b> <code class="inl">data/raw/RUCioD_1981-2023_V2.0.xlsx</code>、没有真实 key 的截图；若有，回到 11.1 修 <code class="inl">.gitignore</code> 并取消勾选这些文件。</li>
+        <li>填 Summary（如 <code class="inl">first: 外需暴露的沿链传导与增长再平衡 论文交付包</code>）→ <b>Commit to main</b>。</li>
+        <li>点 <b>Publish repository</b> → 仓库名填 <code class="inl">ruciod-export-content-paper</code> → <b>勾选 Keep this code private</b> → Publish。</li>
+        <li>在 GitHub 网页端检查远端文件列表；README 写明「原始 RUCioD 数据因授权限制不随仓库分发，获取方式与引用见 <code class="inl">data/数据说明与授权.md</code>」；确认无敏感文件后再决定是否改 Public（建议保持 Private 并给邀请链接）。</li>
+      </ol>
+
+      <h4>11.4 外部 GitHub 脱敏版 · 路线 B：命令行（Git 2.55.0 已装，现在就能做）</h4>
+      <div class="codewrap"><button class="copy" type="button">复制</button><pre><code>Set-Location "C:\Users\niuac\Desktop\论文交付包_新论题"
+git init
+git add .
+git status --short        <span class="c"># 提交前再次确认列表里没有 .env 和 RUCioD_1981-2023_V2.0.xlsx</span>
+git commit -m "first: 外需暴露的沿链传导与增长再平衡 论文交付包"
+git branch -M main
+git remote add origin https://github.com/你的用户名/ruciod-export-content-paper.git
+git push -u origin main</code></pre></div>
+      <div class="hint warn"><b>两条路线二选一即可</b>：GitHub Desktop 与命令行操作同一个 <code class="inl">.git</code> 仓库，不要先 <code class="inl">git init</code> 又在 Desktop 里重复 create repository。打包给老师的 zip 建议<b>排除 <code class="inl">.git</code> 文件夹</b>（11.2 的 <code class="inl">Compress-Archive</code> 会包含它，若已 git init，请在压缩前临时移走 <code class="inl">.git</code> 或改用资源管理器勾选除 <code class="inl">.git</code> 外的文件）。</div>
+      <div class="accept"><b>验收</b>：网盘链接与 SHA256 已写入 README；GitHub 远端无 <code class="inl">.env</code>、无受限 xlsx、无 key；检测报告与三份加分项文档齐全。</div>
+    </div>
+  </section>
+
+  <!-- ============ 06 ============ -->
+  <section id="s6">
+    <h2><span class="no">06</span>降 AI 率七条法则</h2>
+    <ol>
+      <li><b>先删模板总起句</b>：「随着……的发展」「近年来……」「综上所述」能删就删，直接给事实或数字。</li>
+      <li><b>句长错落</b>：连续三个 25 字以上长句后插一个 8–12 字短句；不要每段都「观点—展开—小结」。</li>
+      <li><b>主谓宾用真实主体</b>：把「本文认为」换成具体机制主语（「出口部门的上游供应商」「2008 年后的建筑与地产部门」）。</li>
+      <li><b>少用连接词套装</b>：「首先/其次/再次/最后」「不仅……而且……」改成因果、转折的自然衔接或直接省略。</li>
+      <li><b>加入只有你知道的细节</b>：数据年份、口径处理决定、异常值（2005 年事件研究系数偏高、前期联合检验 p=0.004）、一次失败尝试——这些是 AI 不会凭空写的。</li>
+      <li><b>同一概念别全文用同一长名词短语</b>：第二、三次出现用简称或代词，但首次出现给全称（如「出口内容暴露」后文可简作「出口暴露」）。</li>
+      <li><b>结尾不要口号</b>：政策建议落到具体部门与机制（「对出口内容暴露高的装备与电子部门……」），不写「为实现高质量发展贡献力量」。</li>
+    </ol>
+    <div class="hint"><b>反例（无效动作）：</b>单纯换同义词、调语序、机械加「我们认为」、把「显著」改成「明显」——检测看的是句长分布与信息密度，不是词表。</div>
+  </section>
+
+  <!-- ============ 07 ============ -->
+  <section id="s7">
+    <h2><span class="no">07</span>提示词模板（只当陪练，不用于整段代写）</h2>
+    <div class="grid2">
+      <div class="mini">
+        <h4>模板 A · 查逻辑漏洞（不改写原文）</h4>
+        <p>下面是我论文的一节（附后）。请不要改写文字，只做三件事：1) 列出论证链中缺失的环节（至多 3 条）；2) 指出哪些句子没有证据支撑或与所给表格数字矛盾（引用表格数值）；3) 指出哪段与文献综述重复。输出用编号列表，每条不超过 40 字。关键数值：2SLS 1.314（0.455）、DID Epost −0.264（0.110）、FEVD 出口 29.3% / 消费 60.3%。</p>
+      </div>
+      <div class="mini">
+        <h4>模板 B · 用真实句式做骨架对照</h4>
+        <p>以下是 3 条来自 2023 年前中文顶刊的句式骨架（来自 dict_bank）：1) …… 2) …… 3) ……。我要表达的意思是「……」。请只用其中一条骨架，给出 2 个候选句，每句不超过 50 字，不得添加原文没有的数字或因果判断。</p>
+      </div>
+      <div class="mini">
+        <h4>模板 C · 审稿人挑刺</h4>
+        <p>你是《经济研究》匿名审稿人。针对本文（附摘要与识别策略段落），提出 5 条最可能被拒稿的理由，按严重程度排序，每条附上对应的正文位置（表/图/节）。重点攻击：Bartik 份额外生性、出口冲击的未预期性、部门聚类层级、2008 再平衡的事件研究前期趋势。不要给修改稿，只给问题。</p>
+      </div>
+      <div class="mini">
+        <h4>纪律</h4>
+        <p>模板输出只当「反馈」和「备选」，最终句子必须自己敲进 <code class="inl">main.tex</code>；对话记录可导出留档，但不要把 API key 写进 prompt、文档或截图。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 ============ -->
+  <section id="s8">
+    <h2><span class="no">08</span>常见坑（本机版）</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:30%">现象</th><th style="width:28%">原因</th><th>处理</th></tr></thead>
+        <tbody>
+          <tr><td>zip 解压后中文文件名乱码</td><td>zip 为 GBK 编码且无 UTF-8 标记，Python <code class="inl">zipfile</code> 按 cp437 解码</td><td>用 Windows 资源管理器「全部解压缩」或 PowerShell <code class="inl">Expand-Archive</code>（已实测正常）</td></tr>
+          <tr><td><code class="inl">ModuleNotFoundError: statsmodels</code></td><td>选了 Python 3.12 / 3.13 / 3.14 而非 Anaconda base</td><td>显式用 <code class="inl">&amp; "D:\anaconda\python.exe"</code>；不要在 base 中 <code class="inl">pip install -r requirements.txt</code> 降级</td></tr>
+          <tr><td>PowerShell 里 <code class="inl">python - &lt;&lt;'PY'</code> 报错</td><td>这是 bash heredoc 语法，Windows 不支持</td><td>用 4.2 / 4.3 的 PowerShell here-string <code class="inl">@' … '@ | &amp; python -</code></td></tr>
+          <tr><td>管道给 Python 的中文查询条件匹配不到</td><td>PS 5.1 管道默认 ANSI 编码</td><td>加 <code class="inl">$OutputEncoding = [System.Text.UTF8Encoding]::new()</code>，或避免中文字符串字面量</td></tr>
+          <tr><td><code class="inl">verify_results.py</code> 报文件缺失</td><td>未在 <code class="inl">PKG</code> 下运行，或没先跑 <code class="inl">run_all.py</code></td><td><code class="inl">Set-Location PKG</code> 后先跑 <code class="inl">run_all.py</code></td></tr>
+          <tr><td>2SLS / FEVD 与金标准差很多</td><td>改了 <code class="inl">panel_builder.py</code> 基期/滞后或 <code class="inl">config.py</code> 种子与 draws</td><td>恢复原脚本；固定 <code class="inl">SEED=20240101</code>、<code class="inl">N_SVAR_DRAWS=2000</code></td></tr>
+          <tr><td><code class="inl">xelatex</code> 不是内部命令</td><td>本机未装 TeX Live / MiKTeX</td><td>改用 Overleaf（XeLaTeX）或 <code class="inl">paper_print.html</code> 打印导出 PDF</td></tr>
+          <tr><td>HTML 打印版图不显示</td><td><code class="inl">paper_print.html</code> 与 <code class="inl">paper/figures/</code> 相对位置被破坏</td><td>保持原目录结构，不要单独拷 HTML</td></tr>
+          <tr><td>整理数据集 xlsx 打不开</td><td>被 WPS/Excel 占用或写入中断</td><td>关闭表格软件后重跑 <code class="inl">python code/10_export_data.py</code></td></tr>
+          <tr><td>GitHub Desktop 还在下载 / 打不开</td><td>安装包未完成或网络问题</td><td>直接用已装的 Git 2.55.0 走 S11 路线 B，不影响其他步骤</td></tr>
+          <tr><td>推送 GitHub 时含受限 xlsx 或 <code class="inl">.env</code></td><td><code class="inl">.gitignore</code> 中受限数据行被注释；或误提交了 <code class="inl">.env</code></td><td>取消注释该行；若 <code class="inl">.env</code> 已推送，立即吊销 key、<code class="inl">git rm --cached .env</code> 并重建远程库</td></tr>
+          <tr><td>朱雀检测 AI 率越改越高</td><td>在用同义词替换</td><td>改用第 06 节 ①③⑤，整段改成「具体数字—机制判断—口径限定」</td></tr>
+          <tr><td>Overleaf 找不到「Menu」或三条递减横杆</td><td>新版编辑器取消了左上角 Menu；三条横杆是 File tree 的 Sort 排序</td><td>编译器在左下角齿轮 ⚙ 或 File → Settings → Compiler → XeLaTeX；下载在 File → Download → PDF</td></tr>
+          <tr><td>Overleaf 报 <code class="inl">TeX font 'fandol' is unavailable</code></td><td>编译器仍是默认 pdfLaTeX，中文 ctexart 不支持</td><td>切 XeLaTeX 后点 Recompile；<code class="inl">Overfull \hbox</code> 只是 Warning，不影响提交</td></tr>
+          <tr><td>作者/单位中文之间空格消失</td><td>ctex 会吞掉两个中文字符间的普通空格</td><td>用 <code class="inl">\quad</code>（约一个汉字宽）或 <code class="inl">\ </code>（反斜杠+空格）</td></tr>
+          <tr><td>本地改好的稿被覆盖 / Overleaf 改了但本地没变</td><td>VS Code 本地与 Overleaf 云端各存一份，互相上传覆盖</td><td>全程只以 Overleaf 为准（S5），定稿后 Download Source / PDF 同步回本地（S6），不要反向上传</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 09 ============ -->
+  <section id="s9">
+    <h2><span class="no">09</span>最终验收清单（逐项打勾再提交）</h2>
+    <div class="task"><input type="checkbox" data-k="f1"><span><code class="inl">run_all.py</code> 全绿：10 步完成 + 62 项校验通过 + 13 个必需文件齐全（截图留档）</span></div>
+    <div class="task"><input type="checkbox" data-k="f2"><span>PDF 编译成功（Overleaf XeLaTeX 或 <code class="inl">paper_print.html</code> 导出），9 表 4 图齐全，无 <code class="inl">??</code></span></div>
+    <div class="task"><input type="checkbox" data-k="f3"><span>摘要 ≤300 字（脚本核验），含 ≥2 个与表一致的核心数字；三条口径红线未踩</span></div>
+    <div class="task"><input type="checkbox" data-k="f4"><span>词典银行含 2023 年前中文顶刊真实语料 ≥150 条，每条含 source</span></div>
+    <div class="task"><input type="checkbox" data-k="f5"><span>正文重点段落本人输入、结果段 ≥80%；数字与 S3 清单完全一致（赶时间版不强制提交 <code class="inl">docs/人工润色记录.md</code>）</span></div>
+    <div class="task"><input type="checkbox" data-k="f6"><span>朱雀检测 AI 率 &lt;15%、人工率（绿色）&gt;85%，≥2 轮截图存 <code class="inl">docs/检测报告/</code>；学校系统如指定一并留档</span></div>
+    <div class="task"><input type="checkbox" data-k="f7"><span>39 条参考文献逐条核对，合法原文 PDF 尽量补齐，清单状态/核对人/日期齐全</span></div>
+    <div class="task"><input type="checkbox" data-k="f8"><span>三份加分项文档及 README「提交记录」无「待填」占位符</span></div>
+    <div class="task"><input type="checkbox" data-k="f9"><span><code class="inl">.gitignore</code> 已放行忽略受限 xlsx；<code class="inl">grep</code> 脱敏扫描无真实 key</span></div>
+    <div class="task"><input type="checkbox" data-k="f10"><span>百度网盘完整包链接、提取码、SHA256 已写入 README；小组 ≤4 人、分工已填</span></div>
+    <div class="task"><input type="checkbox" data-k="f11"><span>GitHub 脱敏仓库已推送（Desktop 或 CLI），远端无 <code class="inl">.env</code>、无受限 xlsx</span></div>
+    <div class="hint ok"><b>最后一句：</b>先让数字对，再让文字像你。表 4 的 1.314、DID 的 −0.264 与 FEVD 的 29.3% / 60.3% 是全篇的支点；而「为什么 2007 年的出口内容暴露远高于直接出口依赖」「为什么 29.3% 依赖 Cholesky 识别顺序」这类判断，才是评委能记住的部分。</div>
+  </section>
+
+  <footer>人工润色指导说明 · 本机优化版 · 基于《论文交付包_新论题.zip》与课程《论文标准说明》定制 · 进度仅保存在本机浏览器</footer>
+</div>
+
+<script>
+(function(){
+  var KEY = "rwkd_guide_local_opt_v3";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"][data-k]'));
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { state = {}; }
+  function paint(){
+    var done = 0;
+    boxes.forEach(function(b){
+      if (state[b.dataset.k]) { b.checked = true; done++; }
+      var row = b.closest(".task");
+      if (row) row.classList.toggle("done", b.checked);
+    });
+    var pct = boxes.length ? Math.round(done * 100 / boxes.length) : 0;
+    document.getElementById("barFill").style.width = pct + "%";
+    document.getElementById("progText").textContent = done + " / " + boxes.length + "  ·  " + pct + "%";
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change", function(){
+      if (b.checked) state[b.dataset.k] = 1; else delete state[b.dataset.k];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      paint();
+    });
+  });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if (!confirm("确定清空全部勾选进度吗？")) return;
+    state = {};
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    boxes.forEach(function(b){ b.checked = false; });
+    paint();
+  });
+  document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+  document.querySelectorAll(".codewrap .copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var pre = btn.parentElement.querySelector("pre");
+      var text = pre ? pre.innerText : "";
+      function ok(){ btn.textContent = "已复制"; btn.classList.add("done"); setTimeout(function(){ btn.textContent = "复制"; btn.classList.remove("done"); }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, function(){ fallback(text, ok); });
+      } else { fallback(text, ok); }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); cb(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  paint();
+})();
+</script>
+</body>
+</html>

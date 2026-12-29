@@ -1,0 +1,16 @@
+﻿variable,label,definition,source,level
+gw,部门实际增加值增长率,"VA_real_it / VA_real_i,t-1 − 1，1%/99%缩尾；VA_real=VA/平减指数",RUCioD+世界银行,部门×年
+sC,消费内容暴露,L_t f^C_t 占 L_t(f^C+f^I+f^E) 的份额；f^C=TC（居民+政府消费）,作者计算,部门×年
+sI,投资内容暴露,"同上，f^I=max(GCF,0)（资本形成）",作者计算,部门×年
+sE,出口内容暴露,同上，f^E=EX（出口）；含直接与间接出口含量,作者计算,部门×年
+dE,直接出口依赖,EX_it / GO_it,作者计算,部门×年
+sEind,间接出口暴露,"max(sE_it − dE_it, 0)",作者计算,部门×年
+gE/gC/gI,实际出口/消费/投资增长率,名义值用 GDP 平减指数折算后取百分比变化,RUCioD+世界银行,年度
+resE,AR(1)出口冲击,gE 对常数与一阶滞后回归的残差,作者计算,年度
+XE,出口传导交互项,"sE_{i,t-1} × gE_t",作者构造,部门×年
+ZE,Bartik工具变量,"sE_{i,1995–1998} × gE_t",作者构造,部门×年
+Epre/Cpre,基期出口/消费暴露,部门 2000—2007 年 sE / sC 均值,作者构造,部门
+Epost/Cpost,再平衡DID交互项,Epre_i × 1{t≥2008}；Cpre_i × 1{t≥2008},作者构造,部门×年
+Domar,多玛权重,GO_it / GDP_t,作者计算,部门×年
+Backward,后向关联,Leontief逆 L_t 列和,作者计算,部门×年
+Forward,前向关联,Leontief逆 L_t 行和,作者计算,部门×年

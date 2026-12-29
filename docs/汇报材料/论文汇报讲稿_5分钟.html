@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汇报讲稿 · 外需暴露的沿链传导与增长再平衡（4 分钟版，硬上限 5 分钟）</title>
+<style>
+  :root {
+    --ink:#1b1f24; --ink2:#4a5460; --ink3:#7b8694;
+    --paper:#fbfaf6; --card:#ffffff; --line:#e6e1d6;
+    --accent:#0f5f5a; --accent2:#e7f1ef; --warm:#b4592a; --warmbg:#fdf1e7;
+    --ok:#1f7a4d; --warn:#b8860b; --bad:#b3261e;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body {
+    background:var(--paper); color:var(--ink);
+    font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:900px; margin:0 auto; padding:28px 22px 80px; }
+
+  /* ===== 头部 ===== */
+  .hero { border-bottom:3px solid var(--ink); padding-bottom:18px; margin-bottom:22px; }
+  .kicker { font-size:12px; letter-spacing:.18em; color:var(--accent); font-weight:700; }
+  .hero h1 { font-family:"Noto Serif SC","Songti SC","SimSun",serif; font-size:32px; line-height:1.35; margin:10px 0 6px; letter-spacing:.01em; }
+  .hero .sub { color:var(--ink2); font-size:15px; }
+  .chips { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:var(--accent2); color:var(--accent); border:1px solid #cfe3e0; border-radius:999px; padding:3px 12px; font-size:12.5px; font-weight:600; }
+  .chip.warm { background:var(--warmbg); color:var(--warm); border-color:#f0d6c2; }
+
+  /* ===== 时长表 ===== */
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:18px 0 8px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .stat .k { font-size:12px; color:var(--ink3); letter-spacing:.04em; }
+  .stat .v { font-family:"JetBrains Mono","Consolas",monospace; font-size:24px; font-weight:700; color:var(--accent); line-height:1.3; }
+  .stat .d { font-size:12px; color:var(--ink2); }
+  table.pace { width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:13.5px; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  table.pace th, table.pace td { padding:8px 12px; border-bottom:1px solid var(--line); text-align:left; }
+  table.pace th { background:#f3f0e8; font-size:12.5px; color:var(--ink2); font-weight:700; }
+  table.pace tr:last-child td { border-bottom:none; }
+  table.pace tr.hi td { background:#f2f8f7; font-weight:600; }
+  .tip { font-size:13px; color:var(--ink2); background:#fff8e6; border-left:3px solid #d9a441; padding:9px 12px; border-radius:0 8px 8px 0; margin:10px 0 0; }
+
+  /* ===== 计时条 ===== */
+  .timerbar {
+    position:sticky; top:0; z-index:20; margin:18px -22px 6px; padding:10px 22px 12px;
+    background:rgba(251,250,246,.94); backdrop-filter:blur(6px);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .trow { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .clock { font-family:"JetBrains Mono","Consolas",monospace; font-size:30px; font-weight:700; letter-spacing:.02em; min-width:118px; color:var(--ink); }
+  .clock small { font-size:12px; color:var(--ink3); font-weight:400; }
+  .remain { font-family:"JetBrains Mono","Consolas",monospace; font-size:15px; padding:3px 10px; border-radius:8px; background:#eef1f4; color:var(--ink2); }
+  .remain.ok { background:#e6f4ec; color:var(--ok); }
+  .remain.warn { background:#fdf3dc; color:var(--warn); }
+  .remain.bad { background:#fdeceb; color:var(--bad); }
+  .btns { display:flex; gap:8px; margin-left:auto; align-items:center; }
+  button { font:inherit; font-size:13.5px; padding:6px 14px; border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  button:hover { filter:brightness(.97); }
+  label.opt { font-size:13px; color:var(--ink2); display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
+  .bar { height:7px; background:#e9e5da; border-radius:99px; margin-top:9px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:var(--accent); border-radius:99px; transition:width .18s linear, background .3s; }
+  .now { font-size:13px; color:var(--ink2); margin-top:6px; }
+
+  /* ===== 段落 ===== */
+  .seg { background:var(--card); border:1px solid var(--line); border-left:4px solid #d9d3c4; border-radius:12px; padding:16px 20px 14px; margin:14px 0; transition:border-color .2s, box-shadow .2s, opacity .2s; }
+  .seg.active { border-left-color:var(--accent); box-shadow:0 6px 22px rgba(15,95,90,.10); }
+  .seg.done { opacity:.72; }
+  .meta { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; border-bottom:1px dashed var(--line); padding-bottom:8px; }
+  .no { font-family:"JetBrains Mono","Consolas",monospace; font-size:12px; font-weight:700; color:#fff; background:var(--accent); border-radius:6px; padding:1px 7px; }
+  .name { font-weight:700; font-size:15.5px; }
+  .time { margin-left:auto; font-family:"JetBrains Mono","Consolas",monospace; font-size:12.5px; color:var(--ink3); }
+  .script { font-family:"Noto Serif SC","Songti SC","SimSun",serif; font-size:19px; line-height:2.0; margin:0 0 8px; text-align:justify; }
+  .script:last-of-type { margin-bottom:4px; }
+  .cut { background:var(--warmbg); border-bottom:1px dashed #d79f77; border-radius:3px; padding:0 2px; color:#8a4318; }
+  .cut sup { font-family:"Noto Sans SC",sans-serif; font-size:10px; color:var(--warm); margin-left:2px; letter-spacing:.03em; }
+  body.cuthidden .cut { display:none; }
+  .cutnote { font-size:12px; color:var(--warm); margin:2px 0 6px; }
+  body.cuthidden .cutnote { display:none; }
+  .note { font-size:13px; color:var(--ink2); background:#f6f4ee; border-radius:8px; padding:6px 10px; margin-top:6px; }
+
+  /* ===== 收尾区块 ===== */
+  h2.sec { font-family:"Noto Serif SC",serif; font-size:20px; margin:34px 0 4px; padding-left:10px; border-left:4px solid var(--accent); }
+  .lead { color:var(--ink2); font-size:13.5px; margin:0 0 12px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:9px 14px; margin:8px 0; }
+  details summary { cursor:pointer; font-weight:600; font-size:14.5px; }
+  details p { font-size:13.5px; color:var(--ink2); margin:8px 0 2px; line-height:1.85; }
+  footer { margin-top:30px; font-size:12px; color:var(--ink3); border-top:1px solid var(--line); padding-top:12px; }
+
+  /* ===== 大字模式 ===== */
+  body.big .script { font-size:25px; line-height:2.05; }
+  body.big .note, body.big .time { display:none; }
+  body.big .wrap { max-width:760px; }
+
+  @media print {
+    .timerbar, .btns { display:none !important; }
+    .seg { break-inside:avoid; box-shadow:none; }
+    body { background:#fff; }
+  }
+  @media (max-width:680px) {
+    .grid { grid-template-columns:repeat(2,1fr); }
+    .hero h1 { font-size:25px; }
+    .script { font-size:17px; }
+    .clock { font-size:24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">课程汇报讲稿 · 限时 5 分钟</div>
+    <h1>外需暴露的沿链传导与增长再平衡</h1>
+    <div class="sub">——基于中国 1981—2023 年投入产出表的出口内容分析</div>
+    <div class="chips">
+      <span class="chip">目标 3:47</span>
+      <span class="chip">硬上限 5:00</span>
+      <span class="chip">可删句 116 字</span>
+      <span class="chip warm">删减版 3:17（按 230 字/分）</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="stat"><div class="k">口读字数</div><div class="v">810</div><div class="d">含数字与英文，估算</div></div>
+    <div class="stat"><div class="k">基准时长（230 字/分）</div><div class="v">3:47</div><div class="d">已含每段 2 秒停顿</div></div>
+    <div class="stat"><div class="k">最慢 200 字/分</div><div class="v">4:19</div><div class="d">仍少于 5:00</div></div>
+    <div class="stat"><div class="k">删掉可删句后</div><div class="v">3:44</div><div class="d">最慢语速下（200）</div></div>
+  </div>
+
+  <table class="pace">
+    <tr><th>语速</th><th>完整版时长</th><th>删减版时长</th><th>距 5:00 余量</th></tr>
+    <tr><td>200 字/分</td><td>4:19</td><td>3:44</td><td>0:41</td></tr><tr class="hi"><td>230 字/分</td><td>3:47</td><td>—</td><td>1:13</td></tr><tr><td>260 字/分</td><td>3:23</td><td>2:56</td><td>1:37</td></tr>
+  </table>
+  <p class="tip"><b>为什么删减版也算一遍：</b>现场若到第 4 分钟还没进「政策含义」，直接跳过橙色<mark>可删</mark>句（共 116 字，约省 0:30），不必临场改词。勾选下方「隐藏可删句 / 大字模式」即可变成提词器。</p>
+
+  <div class="timerbar">
+    <div class="trow">
+      <div class="clock" id="clock">0:00<small> / 3:47</small></div>
+      <div class="remain ok" id="remain">距 5:00 还剩 5:00</div>
+      <div class="btns">
+        <label class="opt"><input type="checkbox" id="cuthide"> 隐藏可删句</label>
+        <label class="opt"><input type="checkbox" id="big"> 大字模式</label>
+        <button class="primary" id="toggle">开始</button>
+        <button id="reset">重置</button>
+      </div>
+    </div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="now" id="now">准备就绪：共 8 段，目标 3:47。按空格键开始 / 暂停。</div>
+  </div>
+
+  <main>
+  
+  <section class="seg" data-idx="0" data-sec="17.65">
+    <div class="meta">
+      <span class="no">01</span>
+      <span class="name">开场</span>
+      <span class="time">0:00 – 0:18　目标 0:18　约 60 字</span>
+    </div>
+    <p class="script">各位老师好。我汇报的题目是《外需暴露的沿链传导与增长再平衡》。想回答一个问题：外需冲击是只打在出口企业身上，还是顺着产业链一路传下去？</p>
+    
+    <div class="note">🎤 站定，看老师一眼再开口；标题念慢一点。</div>
+  </section>
+  <section class="seg" data-idx="1" data-sec="23.91">
+    <div class="meta">
+      <span class="no">02</span>
+      <span class="name">背景：两次方向相反的结构调整</span>
+      <span class="time">0:18 – 0:42　目标 0:24　约 84 字</span>
+    </div>
+    <p class="script">先看两组数。1981 年消费占最终使用 61.9%，出口只有 7.4%；入世后出口升到 2007 年的 28.5%，消费压到 39.9%；2023 年消费回到 48.4%，出口落到 16.3%。但直接出口占产出会低估外需的影响：<span class="cut" title="可删句">一家服装厂订单减半，少买的布、少用的电力和货运都跟着收缩。<sup>可删</sup></span></p>
+    <div class="cutnote">本段含可删句约 26 字，删掉后本段约 0:17</div>
+    <div class="note">🎤 两个时间点用手势比一下：2007 向左、2023 向右。</div>
+  </section>
+  <section class="seg" data-idx="2" data-sec="41.39">
+    <div class="meta">
+      <span class="no">03</span>
+      <span class="name">数据与识别：三层设计</span>
+      <span class="time">0:42 – 1:23　目标 0:41　约 151 字</span>
+    </div>
+    <p class="script">我用 RUCioD 的 37 部门投入产出表逐年求 Leontief 逆，算出每个部门的外需暴露——出口在三类最终需求归属中的份额，也含上游供货的间接部分。2007 年部门平均暴露 0.304，直接出口依赖只有 0.121，是它的 2.5 倍：<span class="cut" title="可删句">钢铁、材料、装备这些看着不出口的行业，早已嵌进外需链条<sup>可删</sup></span>。识别分三层：用 1995 到 1998 年基期暴露构造 Bartik 工具变量的面板 2SLS；以 2008 年为界的连续处理 DID；再加一个四变量贝叶斯 SVAR 看总量。</p>
+    <div class="cutnote">本段含可删句约 24 字，删掉后本段约 0:35</div>
+    <div class="note">🎤 这一页可以指图：0.304 对 0.121。Leontief 逆不用解释推导。</div>
+  </section>
+  <section class="seg" data-idx="3" data-sec="36.17">
+    <div class="meta">
+      <span class="no">04</span>
+      <span class="name">结果一：沿链传导被低估了多少</span>
+      <span class="time">1:23 – 1:59　目标 0:36　约 131 字</span>
+    </div>
+    <p class="script">基准系数 1.314，标准误 0.455，第一阶段 F 值 196.6；OLS 是 1.487，两者量级接近，说明遗漏变量和测量误差的偏误有限。暴露和出口增长各升一个标准差，部门实际增加值增长多约 1.9 个百分点，相当于样本均值的 19%。换成直接出口依赖，系数降到 0.893，只有网络口径的 68%——少掉的正是被漏算的部分。<span class="cut" title="可删句">换基期、剔除危机年份，系数都在 1.2 以上。<sup>可删</sup></span></p>
+    <div class="cutnote">本段含可删句约 17 字，删掉后本段约 0:32</div>
+    <div class="note">🎤 F 值 196.6 一句带过即可，重点是 1.9 个百分点。</div>
+  </section>
+  <section class="seg" data-idx="4" data-sec="37.74">
+    <div class="meta">
+      <span class="no">05</span>
+      <span class="name">结果二：2008 年后的再平衡</span>
+      <span class="time">1:59 – 2:37　目标 0:38　约 137 字</span>
+    </div>
+    <p class="script">2008 年后，高出口暴露部门的增长溢价转负，DID 系数 −0.264，折算成年增长率低约 3.4 个百分点；高消费暴露部门 0.124，为正但偏弱，一加部门趋势就不显著。换部门趋势、剔除疫情年份，出口系数落在 −0.20 到 −0.31。坦白一处瑕疵：事件研究里 2005 年是异常值，前期联合检验拒绝平行趋势，所以再平衡只当提示性证据。</p>
+    
+    <div class="note">🎤 说“瑕疵”时坦白、简短，不要道歉式铺垫。</div>
+  </section>
+  <section class="seg" data-idx="5" data-sec="30.17">
+    <div class="meta">
+      <span class="no">06</span>
+      <span class="name">结果三：总量波动里谁说了算</span>
+      <span class="time">2:37 – 3:07　目标 0:30　约 108 字</span>
+    </div>
+    <p class="script">看总量。GDP 增长波动的方差分解里，出口冲击占 29.3%，消费冲击 60.3%，投资 7%。外需重要，但大头在内需，出口对消费和投资的方差贡献也各有约 16%。结构冲击还对得上两次危机：2009 年主要是出口负冲击，2020 年主要是消费负冲击，投资两年都在对冲。</p>
+    
+    <div class="note">🎤 29.3% 与 60.3% 是全场最该被记住的两个数，各停半拍。</div>
+  </section>
+  <section class="seg" data-idx="6" data-sec="26.26">
+    <div class="meta">
+      <span class="no">07</span>
+      <span class="name">政策含义与局限</span>
+      <span class="time">3:07 – 3:33　目标 0:26　约 93 字</span>
+    </div>
+    <p class="script">政策上，稳外贸监测不能只盯直接出口企业，要同时看内容暴露，找出关键上游节点；扩大消费靠收入、社保和消费环境，不是短期刺激。<span class="cut" title="可删句">需求结构转型还要有部门视角：同样的总量变化，落在纺织服装、通信电子、金属制品上并不一样，产业链政策不宜一刀切。<sup>可删</sup></span>局限也说清：没有进口使用矩阵，暴露是毛口径；SVAR 只有 42 个年度观测，方差分解对排序敏感。</p>
+    <div class="cutnote">本段含可删句约 49 字，删掉后本段约 0:13</div>
+    <div class="note">🎤 政策三条讲快些；局限是加分项，别省。</div>
+  </section>
+  <section class="seg" data-idx="7" data-sec="14.00">
+    <div class="meta">
+      <span class="no">08</span>
+      <span class="name">收尾</span>
+      <span class="time">3:33 – 3:47　目标 0:14　约 46 字</span>
+    </div>
+    <p class="script">一句话：外需冲击沿链传导，2008 年后出口红利减弱，再平衡已经开始，但消费的缓冲还需要更强的证据。谢谢。</p>
+    
+    <div class="note">🎤 说完“谢谢”停住，等老师示意，不要马上补话。</div>
+  </section>
+  </main>
+
+  <h2 class="sec">被追问时怎么答（不计入时长）</h2>
+  <p class="lead">每条控制在两句话内；先给结论或数字，再给理由，不要复述论文。</p>
+  <details><summary>为什么不用 OLS，IV 解决了什么？</summary><p>OLS 系数 1.487，和 2SLS 的 1.314 量级接近，说明遗漏变量与测量误差的偏误有限；但出口增长和部门增长互为因果，方向不好定。工具变量用 1995—1998 年基期暴露（早于样本期，外生）与全国出口增长交互，第一阶段 F=196.6，远离弱工具变量。</p></details><details><summary>0.304 和 0.121 差在哪？</summary><p>前者是出口内容暴露（外需暴露），按毛最终需求口径计算，分母是消费、投资、出口三类需求内容之和而非总产出 GO，含顺着供应链传到上游的间接部分；后者是部门自己的直接出口占产出，分母为 GO。2007 年两者差 0.183、2.5 倍，就是“看不出来在出口、其实依赖外需”的那批行业；若改用 GO 归一，前者为 0.466，倍数会到 3.8 倍，所以报数字必须带口径。</p></details><details><summary>2005 年异常值严重吗？怎么处理？</summary><p>事件研究里 2005 年系数偏高，前期系数联合检验拒绝零假设；剔除 2005 年后 DID 系数降到 −0.179、标准误 0.129，不再显著。所以再平衡只作方向性提示，不给精确因果量级。</p></details><details><summary>SVAR 的 29.3% 会不会是排序堆出来的？</summary><p>会受影响。识别是 2008 年那套“出口—消费—投资—GDP”的小国开放经济顺序，Cholesky 递归；换顺序份额会变，所以只作参考，但“内需是大头、两次危机冲击来源不同”这个排序结论是稳的。</p></details><details><summary>消费占 60.3%，为什么部门层面消费暴露不显著？</summary><p>两个层次的问题：总量上消费冲击解释力最大，但部门层面的消费扩张覆盖面与持续性不足、测量误差大，是提示性证据。这也正是政策要补的地方。</p></details>
+
+  <h2 class="sec">使用说明</h2>
+  <p class="lead">
+    ① 手机或副屏打开本页，点「开始」照段落念，绿色条走到红区（超过 3:47 过多）就切删减句；
+    ② 只念<code>.script</code> 里的正文，灰色「🎤」行是给自己看的动作提示，不要念出来；
+    ③ 完整版在 200—260 字/分内落在 3:23–4:19，任何语速都不会超过 5:00；若想压到 3 分半，直接隐藏可删句按 230 字/分念。
+  </p>
+
+  <footer>
+    数据与表述全部取自终稿《外需暴露的沿链传导与增长再平衡——基于中国 1981—2023 年投入产出表的出口内容分析》（RUCioD 1981—2023，37 部门；2SLS / 连续处理 DID / 四变量贝叶斯 SVAR）。
+    生成于 2026-12-27。
+  </footer>
+</div>
+
+<script>
+(function () {
+  var segs = Array.prototype.slice.call(document.querySelectorAll('.seg'));
+  var durs = segs.map(function (s) { return parseFloat(s.dataset.sec); });
+  var ends = [], acc = 0;
+  durs.forEach(function (d) { acc += d; ends.push(acc); });
+  var totalMs = acc * 1000;
+  var LIMIT = 300000;
+
+  var clock = document.getElementById('clock');
+  var remain = document.getElementById('remain');
+  var fill = document.getElementById('fill');
+  var nowEl = document.getElementById('now');
+  var btn = document.getElementById('toggle');
+  var resetBtn = document.getElementById('reset');
+
+  var running = false, base = 0, startedAt = 0, raf = null;
+
+  function elapsed() { return running ? base + (performance.now() - startedAt) : base; }
+  function fmt(sec) { var m = Math.floor(sec / 60), s = Math.floor(sec % 60); return m + ':' + (s < 10 ? '0' : '') + s; }
+
+  function render() {
+    var ms = elapsed();
+    var s = ms / 1000;
+    clock.innerHTML = fmt(s) + '<small> / ' + fmt(totalMs / 1000) + '</small>';
+    var left = LIMIT - ms;
+    remain.textContent = left >= 0 ? '距 5:00 还剩 ' + fmt(Math.max(0, left / 1000)) : '已超时 ' + fmt(-left / 1000);
+    remain.className = 'remain ' + (left > 60000 ? 'ok' : (left >= 0 ? 'warn' : 'bad'));
+    var pct = Math.min(100, ms / LIMIT * 100);
+    fill.style.width = pct + '%';
+    fill.style.background = left > 60000 ? 'var(--accent)' : (left >= 0 ? 'var(--warn)' : 'var(--bad)');
+
+    var idx = -1;
+    for (var i = 0; i < ends.length; i++) { if (s < ends[i] || i === ends.length - 1) { idx = i; break; } }
+    if (ms >= totalMs) idx = segs.length;
+    segs.forEach(function (el, i) {
+      el.classList.toggle('active', i === idx);
+      el.classList.toggle('done', i < idx);
+    });
+    if (idx < segs.length) {
+      var startPrev = idx ? ends[idx - 1] : 0;
+      var segLeft = ends[idx] - s;
+      nowEl.textContent = '当前第 ' + (idx + 1) + ' 段：' + segs[idx].querySelector('.name').textContent +
+        '　本段还剩 ' + fmt(Math.max(0, segLeft)) + '　全程剩余 ' + fmt(Math.max(0, totalMs / 1000 - s));
+    } else {
+      nowEl.textContent = '全文目标已走完（' + fmt(totalMs / 1000) + '），现在是一句话收尾与停顿，不要补新内容。';
+    }
+  }
+
+  function loop() { if (!running) return; render(); raf = requestAnimationFrame(loop); }
+
+  function toggle() {
+    if (running) {
+      base = elapsed(); running = false; btn.textContent = '继续';
+      cancelAnimationFrame(raf);
+    } else {
+      running = true; startedAt = performance.now(); btn.textContent = '暂停';
+      loop();
+    }
+    render();
+  }
+
+  btn.addEventListener('click', toggle);
+  resetBtn.addEventListener('click', function () {
+    running = false; base = 0; cancelAnimationFrame(raf); btn.textContent = '开始';
+    segs.forEach(function (el) { el.classList.remove('active', 'done'); });
+    render();
+  });
+  document.getElementById('cuthide').addEventListener('change', function (e) {
+    document.body.classList.toggle('cuthidden', e.target.checked);
+  });
+  document.getElementById('big').addEventListener('change', function (e) {
+    document.body.classList.toggle('big', e.target.checked);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.code === 'Space' && !/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) {
+      e.preventDefault(); toggle();
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

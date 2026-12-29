@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文与 Harness Agent 考核标准说明</title>
+<style>
+  :root{
+    --paper:#f6f3ec;
+    --card:#fffdf8;
+    --ink:#1c2430;
+    --muted:#5d6775;
+    --line:#e3dccd;
+    --accent:#8a2f2f;
+    --accent-soft:#f7e9e6;
+    --teal:#245a5a;
+    --teal-soft:#e6f0ee;
+    --gold:#8a6415;
+    --gold-soft:#fbf1d9;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:44px 24px 72px}
+
+  /* ---------- header ---------- */
+  header.hero{
+    border-top:4px solid var(--accent);
+    padding-top:28px;
+    margin-bottom:34px;
+  }
+  .kicker{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:12px;letter-spacing:.18em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:10px;
+  }
+  h1{
+    font-size:clamp(26px,4vw,38px);
+    line-height:1.28;margin:0 0 16px;font-weight:700;letter-spacing:.01em;
+  }
+  .lead{
+    font-size:18px;margin:0 0 18px;color:var(--ink);
+  }
+  .lead strong{color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;padding:4px 12px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent);border:1px solid #ecd3ce;
+  }
+
+  /* ---------- nav ---------- */
+  nav.toc{
+    display:flex;flex-wrap:wrap;gap:6px 18px;
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:13px;padding:12px 0;margin:18px 0 34px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  nav.toc a{color:var(--muted);text-decoration:none}
+  nav.toc a:hover{color:var(--accent)}
+
+  /* ---------- sections ---------- */
+  section{margin-bottom:46px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+  .sec-no{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:13px;font-weight:700;color:var(--accent);
+    border:1px solid var(--accent);border-radius:6px;padding:1px 8px;flex:none;
+  }
+  h2{font-size:23px;margin:0;font-weight:700;letter-spacing:.01em}
+  h3{
+    font-size:17px;margin:26px 0 10px;font-weight:700;
+    display:flex;align-items:center;gap:8px;
+  }
+  h3 .tag{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:5px;
+    background:var(--teal-soft);color:var(--teal);
+  }
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px;padding-left:1.35em}
+  li{margin-bottom:6px}
+  li::marker{color:var(--accent)}
+
+  /* ---------- cards & grids ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 24px;margin-bottom:14px;
+  }
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .pillar{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 16px 14px;border-top:3px solid var(--teal);
+  }
+  .pillar .p-en{
+    font-family:Georgia,serif;font-size:11.5px;letter-spacing:.12em;
+    color:var(--teal);font-weight:700;
+  }
+  .pillar .p-cn{font-size:18px;font-weight:700;margin:3px 0 6px}
+  .pillar p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.65}
+
+  /* ---------- tables ---------- */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:14px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+  th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  th{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;letter-spacing:.05em;color:var(--muted);font-weight:600;
+    background:#faf7f0;white-space:nowrap;
+  }
+  td.yes{color:var(--teal);font-weight:700;text-align:center;white-space:nowrap}
+  td.no{color:var(--accent);font-weight:700;text-align:center;white-space:nowrap}
+  td.who{text-align:center;white-space:nowrap;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px}
+
+  /* ---------- metrics strip ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:4px 0 18px}
+  .metric{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;
+  }
+  .metric .num{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:26px;font-weight:800;color:var(--accent);line-height:1.2;
+  }
+  .metric .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+
+  /* ---------- callouts ---------- */
+  .note{
+    border-left:3px solid var(--teal);background:var(--teal-soft);
+    padding:12px 16px;border-radius:0 10px 10px 0;font-size:14.5px;margin-bottom:14px;
+  }
+  .note.alert{border-left-color:var(--accent);background:var(--accent-soft)}
+  .note.warn{border-left-color:var(--gold);background:var(--gold-soft)}
+  .note strong{color:var(--ink)}
+  .note p:last-child{margin-bottom:0}
+
+  /* ---------- checklist ---------- */
+  ul.check{list-style:none;padding:0;margin:0;columns:1}
+  ul.check li{
+    position:relative;padding:7px 0 7px 30px;margin:0;border-bottom:1px dashed var(--line);
+    font-size:14.5px;
+  }
+  ul.check li:last-child{border-bottom:none}
+  ul.check li::before{
+    content:"";position:absolute;left:2px;top:12px;width:13px;height:13px;
+    border:1.5px solid var(--teal);border-radius:3px;background:#fff;
+  }
+  ul.check li.bonus::before{border-color:var(--gold);background:var(--gold-soft)}
+  ul.check li .b{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;
+    color:var(--gold);border:1px solid var(--gold);border-radius:4px;
+    padding:0 5px;margin-left:6px;vertical-align:1px;
+  }
+
+  /* ---------- answer block ---------- */
+  .abc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+  .abc .item{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;position:relative;
+  }
+  .abc .k{
+    font-family:Georgia,serif;font-weight:700;font-size:13px;color:var(--accent);
+    letter-spacing:.08em;margin-bottom:4px;
+  }
+  .abc .v{font-size:14px;line-height:1.65}
+  .abc .item.mine{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+  .abc .item.mine .k{color:var(--teal)}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:52px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  footer span{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:760px){
+    .grid4,.metrics{grid-template-columns:repeat(2,1fr)}
+    .abc{grid-template-columns:1fr}
+    .wrap{padding:28px 16px 56px}
+  }
+  @media (max-width:440px){
+    .grid4,.metrics{grid-template-columns:1fr}
+  }
+  @media print{
+    body{background:#fff;font-size:12.5px}
+    .wrap{max-width:none;padding:0}
+    nav.toc{display:none}
+    .card,.pillar,.metric,.tbl-wrap,.abc .item{break-inside:avoid}
+    section{margin-bottom:26px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Seminar Standard · 论文与 Harness 考核</div>
+    <h1>论文与 Harness Agent<br>考核标准说明</h1>
+    <p class="lead">核心要求：<strong>独特的研究想法（IDEA）+ 独特的实证结果</strong></p>
+    <div class="chips">
+      <span class="chip">夏令营</span>
+      <span class="chip">学年论文</span>
+      <span class="chip">毕业论文</span>
+      <span class="chip">小组 ≤ 4 人</span>
+      <span class="chip">独立完成</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#s1">01 四项总要求</a>
+    <a href="#s2">02 要提交的内容</a>
+    <a href="#s3">03 Harness Agent 专项</a>
+    <a href="#s4">04 提交渠道与红线</a>
+    <a href="#s5">05 验收清单</a>
+    <a href="#s6">06 口径备注</a>
+  </nav>
+
+  <!-- ================= 01 ================= -->
+  <section id="s1">
+    <div class="sec-head"><span class="sec-no">01</span><h2>四项总要求</h2></div>
+    <div class="grid4">
+      <div class="pillar">
+        <div class="p-en">IDEA</div>
+        <div class="p-cn">独特的研究想法</div>
+        <p>问题新、切入角度新，不做已有文献的简单重复。</p>
+      </div>
+      <div class="pillar">
+        <div class="p-en">DATA</div>
+        <div class="p-cn">独特的数据</div>
+        <p>来源合法、可追溯，能支撑识别策略。</p>
+      </div>
+      <div class="pillar">
+        <div class="p-en">EXECUTION</div>
+        <div class="p-cn">好的执行</div>
+        <p>实证设计严谨，从原始数据到结果可复现、可复核。</p>
+      </div>
+      <div class="pillar">
+        <div class="p-en">WRITING</div>
+        <div class="p-cn">好的写作</div>
+        <p>符合学术规范，严谨、一致，用词符合学术习惯。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 ================= -->
+  <section id="s2">
+    <div class="sec-head"><span class="sec-no">02</span><h2>要提交的内容</h2></div>
+
+    <h3>A1 论文包 <span class="tag">论文 + 数据 + 代码 + 参考文献</span></h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:150px">提交物</th><th>具体要求</th></tr></thead>
+        <tbody>
+          <tr><td><strong>论文</strong></td><td>按规范排版的正文，摘要 ≤ 300 字</td></tr>
+          <tr><td><strong>数据</strong></td><td>尽可能提交全部数据，附来源、清洗与变量构造说明</td></tr>
+          <tr><td><strong>代码</strong></td><td>可复现的完整分析代码，从原始数据开始</td></tr>
+          <tr><td><strong>参考文献原文</strong></td><td>所引文献的原始 PDF / 全文，不只是文献列表</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <p><strong>两条渠道都要交：</strong>内部走百度网盘收链接（含内部数据）；外部走 GitHub（论文 + 代码 + 能公开的数据）。</p>
+      <p><strong>商业数据库数据不得上传 GitHub</strong>（受版权约束，只能放内部网盘）。允许用<strong>下周要报告的论文</strong>作为本次提交论文。</p>
+    </div>
+
+    <h3>A2 写作规范 <span class="tag">AI 检测 + 词典银行</span></h3>
+    <div class="metrics">
+      <div class="metric"><div class="num">&lt; 15%</div><div class="lbl">AI 率（朱雀检测报告）</div></div>
+      <div class="metric"><div class="num">&gt; 85%</div><div class="lbl">人工率（绿色）</div></div>
+      <div class="metric"><div class="num">2023 前</div><div class="lbl">词典银行参照语料</div></div>
+      <div class="metric"><div class="num">≤ 300 字</div><div class="lbl">论文摘要</div></div>
+    </div>
+    <div class="card">
+      <ul>
+        <li><strong>AI 检测：</strong>AI 率 &lt; 15%，人工率（绿色）&gt; 85%，须提交<strong>朱雀检测报告</strong>。</li>
+        <li><strong>语言质量：</strong>严谨性、一致性高，符合学术论文的用词习惯。</li>
+        <li><strong>词典银行（RAG）：</strong>自建"主语—谓语—宾语"结构词典库，语料取自 <strong>2023 年以前的中文顶刊</strong>，用于写作阶段的检索与对照。</li>
+        <li><strong>参考文献：</strong>附原文。</li>
+      </ul>
+    </div>
+
+    <h3>A3 代码与可复现 <span class="tag">双 Harness 交叉验证</span></h3>
+    <div class="card">
+      <ul>
+        <li>至少用 <strong>2 个不同的 harness 架构</strong>独立完成同一项实证，且<strong>从原始数据开始</strong>跑通。</li>
+        <li>每个 harness 都要提交：<strong>完整对话记录 + log file</strong>。</li>
+        <li>若两套结果<strong>不一致，必须重做</strong>，直到一致。</li>
+        <li>鼓励把<strong>犯错的记录与分析</strong>一并提交。</li>
+      </ul>
+    </div>
+    <div class="note warn">
+      <p><strong>加分项：</strong>用 1–2 页 A4 总结中间出现不一致的原因。</p>
+    </div>
+
+    <h3>A4 论文格式 <span class="tag">体例 + LaTeX</span></h3>
+    <div class="card">
+      <ul>
+        <li><strong>独立完成</strong>。</li>
+        <li>按《经济研究》/ AER / JF 的体例提交。</li>
+        <li>鼓励使用 <strong>LaTeX</strong>。</li>
+        <li>摘要 <strong>≤ 300 字</strong>。</li>
+        <li>建议对照同一篇英文论文的"发表版 vs 工作论文版"，体会写法差异。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 03 ================= -->
+  <section id="s3">
+    <div class="sec-head"><span class="sec-no">03</span><h2>Harness Agent 专项提交</h2></div>
+
+    <div class="note">
+      <p><strong>什么是 harness agent：</strong>自己让 AI 写出来的一个小型 Codex，包含两部分——① 底层调用大模型 API；② harness 架构本身。</p>
+      <p><strong>不是</strong>内嵌在 Trae、Codex、WorkBuddy 等现成工具里的 agent。</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:56px">序号</th><th style="width:210px">提交物</th><th>具体要求</th></tr></thead>
+        <tbody>
+          <tr><td class="who">1</td><td><strong>Agent 全部代码</strong></td><td>API 调用层 + harness 架构，能独立运行</td></tr>
+          <tr><td class="who">2</td><td><strong>测试题集与评测结果</strong></td><td>最终 <strong>100 道</strong>；<strong>下一节课先交 50 道</strong></td></tr>
+          <tr><td class="who">3</td><td><strong>总结报告</strong></td><td>写在 GitHub 仓库的 README 文件里</td></tr>
+          <tr><td class="who">4</td><td><strong>设计说明</strong>（加分项）</td><td>题目服从什么逻辑、要测试 agent 的哪项能力、效果不好的原因分析</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>每道题的三段结构 <span class="tag">A / B / C</span></h3>
+    <div class="abc">
+      <div class="item">
+        <div class="k">A · 标准答案</div>
+        <div class="v">问题 + 已确认正确的答案</div>
+      </div>
+      <div class="item">
+        <div class="k">B · 对照答案（≥ 2 个）</div>
+        <div class="v">其他标准 harness 架构 + LLM API 的答案 + 评分<br>
+          <span style="color:var(--muted);font-size:13px">例如：Trae + DeepSeek API；WorkBuddy + GLM；Codex + 6.3</span>
+        </div>
+      </div>
+      <div class="item mine">
+        <div class="k">C · 你的 Agent</div>
+        <div class="v">你的 Agent 给出的答案 + 分数</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 ================= -->
+  <section id="s4">
+    <div class="sec-head"><span class="sec-no">04</span><h2>提交渠道与红线</h2></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>内容</th><th style="width:170px;text-align:center">内部（网盘链接）</th><th style="width:150px;text-align:center">外部（GitHub）</th></tr></thead>
+        <tbody>
+          <tr><td>论文</td><td class="yes">✅ 提交</td><td class="yes">✅ 提交</td></tr>
+          <tr><td>代码、对话记录、log</td><td class="yes">✅ 提交</td><td class="yes">✅ 提交</td></tr>
+          <tr><td>可公开的数据</td><td class="yes">✅ 提交</td><td class="yes">✅ 提交</td></tr>
+          <tr><td>商业库数据 / 内部数据</td><td class="yes">✅ 提交</td><td class="no">❌ 禁止</td></tr>
+          <tr><td>参考文献原文</td><td class="yes">✅ 提交</td><td class="who">视版权而定</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note alert">
+      <p><strong>红线：</strong></p>
+      <ul>
+        <li><strong>严禁泄露 API key</strong>（用环境变量 / <code>.env</code>，并加入 <code>.gitignore</code>）。</li>
+        <li>商业库数据禁止上传 GitHub。</li>
+        <li>小组人数 <strong>≤ 4 人</strong>，论文独立完成。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 05 ================= -->
+  <section id="s5">
+    <div class="sec-head"><span class="sec-no">05</span><h2>验收清单</h2></div>
+    <div class="card">
+      <ul class="check">
+        <li>论文：IDEA 独特，实证结果完整</li>
+        <li>数据：已提交，附来源与构造说明</li>
+        <li>代码：可复现，商业库数据未上 GitHub</li>
+        <li>参考文献原文齐全</li>
+        <li>朱雀检测报告：AI 率 &lt; 15%，人工率（绿色）&gt; 85%</li>
+        <li>词典银行（RAG）：主谓宾结构，语料为 2023 年前中文顶刊</li>
+        <li>≥ 2 个 harness 架构独立复现，结果一致（不一致已重做）</li>
+        <li>每个 harness 的完整对话记录 + log file</li>
+        <li>格式：《经济研究》/ AER / JF，鼓励 LaTeX，摘要 ≤ 300 字</li>
+        <li>独立完成，小组 ≤ 4 人</li>
+        <li>Harness Agent 代码（API 调用 + 架构）可运行</li>
+        <li>题集：最终 100 道（本次先交 50 道），含 A / B / C 三部分与评分</li>
+        <li>GitHub README 总结报告</li>
+        <li>无 API key 泄露</li>
+        <li class="bonus">1–2 页 A4 不一致原因分析<span class="b">加分</span></li>
+        <li class="bonus">题目设计逻辑与能力测试说明<span class="b">加分</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 06 ================= -->
+  <section id="s6">
+    <div class="sec-head"><span class="sec-no">06</span><h2>口径备注</h2></div>
+    <div class="card">
+      <ul>
+        <li>"Codex + 6.3" 中的模型名称按老师原话记录，具体版本以课堂通知为准。</li>
+        <li>"人工率（绿色）&gt; 85%" 指朱雀检测报告中人工特征的绿色占比，与 AI 率 &lt; 15% 相互印证。</li>
+        <li>50 道题为下一次课节点，100 道题为最终要求。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>论文与 Harness Agent 考核标准说明</span>
+    <span>IDEA · DATA · EXECUTION · WRITING</span>
+  </footer>
+
+</div>
+</body>
+</html>
